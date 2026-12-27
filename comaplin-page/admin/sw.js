@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shared-complaint-admin-v2';
+const CACHE_NAME = 'shared-complaint-admin-v4';
 const APP_SHELL = [
   './index.html',
   './pin-config.js',
@@ -8,7 +8,8 @@ const APP_SHELL = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './assets/crorebet-logo.png',
-  './assets/startk-bet-logo.png'
+  './assets/startk-bet-logo.png',
+  './assets/favicon.png'
 ];
 
 self.addEventListener('install', (event) => {

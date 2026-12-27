@@ -6,13 +6,13 @@
 <meta name="color-scheme" content="light">
 <title>Admin — Comaplin + Startk Bet</title>
 
-<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACmklEQVR4AYSVDZbbMAiEP/ZicU5m5WS7ORmdAcnWNq+vqoBhNKAfp+0X/x3xS1FZuUnvuKhJVAi+KuJxI9hx8jF2qnB0RVhZBFRIvirOhQrWLNuJf+HS5upX2S7dn+ihzb6lkOWpSFdNuRbNVSjnbNnUrNRxUr1BFxzilw3h1L1PmJuJQAQeVRydhQlLHdvSoRz0BmEmjnAAN7ep94UtP+krzWCKiWflDGKv2RuUNn8qwAG8pNVksEZgbMkJ2BTu6QXKBXHT+w14Tf5QfJSW4qwfKvYGKBlyAyLxRiLQojDiMfaCQM3tBpX/lIdRdfQQfqn4BeGuo/ulg3GKP4EHQorbjHkDPNQGBjXikPZRUE6YLi6kjbDYWpsVPpAPdyqxUQrYN0hzbzkLtcQQxiN+O2ey8EY2L48Uozmm5TpQP5Elq1sy6NVDwXUpp6msFybOVNnE+Ab8Nb6d9waWKZtB6PdUo4vY8a3f2Uuql4iPJ0IXOegxhF3pDxs6v3A2RiuEcmzSZ//EnUGRgJ9v30BUz9GhBRD6A5ubmAfgZ/BJD2E/4MJROfrHrkF7XfkUB0RvIsJVMyDspqc0apxqRjeGhZ/SvNlGf4Ob6MYqiJszcmM1xY2GbuPGxo6S5lPuLR7kkntsG8Q56aH4LlFwNw7cDI0fEuOtKaK4nDZT4hnzGxSTR4Vu9I3lyTqloze2RM/AG42UdWfTTmz+PTja1jcopYkynS57Mz2VGOU81ah+FXsrrUER2YHPsT0R/ts41MintR2quk4rXNVZvt3srWSe+iZY+u3/ZHxtn1JN46lGb23GNURcuEB1K8QSTk2tFI75DfAIwqEsN1zE5UpTLlfba20V5cXoG1TyUbBfeapLM/m7aF+8LlJk6eEPAAAA//9/LfWBAAAABklEQVQDAFEKzTnpFad0AAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Complaint Admin">
+<meta name="apple-mobile-web-app-title" content="Crorebet Admin">
 <meta name="theme-color" content="#ffffff">
 
 <style>
@@ -863,41 +863,7 @@ body.pin-locked{overflow:hidden}
 .pin-status{min-height:20px;margin-top:12px;font-size:.8rem;line-height:1.4;color:var(--red)}
 .pin-status.ok{color:var(--green)}
 
-/* ---------- Shared project tabs + project identity ---------- */
-.project-tabs{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px;
-    padding:10px 14px 0;
-    background:#ffffff;
-    border-bottom:1px solid var(--line);
-}
-.project-tab{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:7px;
-    min-height:39px;
-    padding:9px 10px;
-    border:1px solid var(--line);
-    border-radius:var(--r);
-    background:linear-gradient(180deg,#ffffff,#f1f3f6);
-    color:var(--txt2);
-    font-family:inherit;
-    font-size:.78rem;
-    font-weight:800;
-    cursor:pointer;
-    box-shadow:inset 0 1px 0 #ffffff,0 2px 0 #d5dae1;
-}
-.project-tab.active{
-    color:var(--blue-deep);
-    border-color:rgba(37,99,235,.45);
-    background:linear-gradient(180deg,rgba(37,99,235,.12),rgba(37,99,235,.04));
-    box-shadow:inset 0 1px 0 #ffffff,0 2px 0 #b9cef9;
-}
-.project-tab-dot{width:8px;height:8px;border-radius:2px;flex:none}
-.comaplin-dot{background:var(--blue)}
-.startk-dot{background:var(--green)}
+/* ---------- Project identity ---------- */
 .complaint-project{
     display:flex;
     align-items:center;
@@ -926,12 +892,8 @@ body.pin-locked{overflow:hidden}
 .detail-card .complaint-project{padding:0 0 12px}
 .pin-confirm{margin-top:10px}
 
-/* Wide Startk Bet artwork keeps its aspect ratio readable. */
-.app-logo.startk-logo{width:180px}
+/* Wide Startk Bet complaint badge keeps its aspect ratio readable. */
 .complaint-project img.startk-logo{width:140px}
-@media (max-width:359px){
-    .app-logo.startk-logo{width:120px}
-}
 
 /* ---------- Small screens ---------- */
 @media (max-width:359px){
@@ -1079,20 +1041,12 @@ SOFTWARE.
         <!-- APP BAR -->
         <header class="appbar">
             <div class="brand brand-with-logo">
-                <img class="app-logo" id="appLogo" src="assets/crorebet-logo.png" alt="Comaplin" width="379" height="91">
-                <span class="brand-admin" id="appBrandName">Comaplin Admin</span>
+                <img class="app-logo" id="appLogo" src="assets/crorebet-logo.png" alt="Crorebet" width="379" height="91">
+                <span class="brand-admin" id="appBrandName">Crorebet Admin</span>
             </div>
             <span class="mode-badge local" id="modeBadge">LOCAL</span>
         </header>
 
-        <nav class="project-tabs" aria-label="Complaint projects">
-            <button class="project-tab active" type="button" data-project-tab="comaplin" aria-pressed="true">
-                <span class="project-tab-dot comaplin-dot"></span><span>Comaplin</span>
-            </button>
-            <button class="project-tab" type="button" data-project-tab="startk" aria-pressed="false">
-                <span class="project-tab-dot startk-dot"></span><span>Startk Bet</span>
-            </button>
-        </nav>
 
         <main class="content">
 
@@ -1102,7 +1056,7 @@ SOFTWARE.
                 <div class="page-head">
                     <div class="page-title">
                         <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-inbox"></use></svg>
-                        <h1 id="homeTitle">Comaplin Complaints</h1>
+                        <h1 id="homeTitle">All Complaints</h1>
                     </div>
                 </div>
 
@@ -1184,17 +1138,23 @@ SOFTWARE.
                     </div>
                 </div>
 
-                <!-- SUPPORT WHATSAPP -->
+                <!-- SUPPORT WHATSAPP — both projects visible, no switching -->
                 <div class="card3d set-card compact-set">
                     <div class="set-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-message-circle"></use></svg><h2>Support WhatsApp</h2></div>
+                    <p class="sc-sub">Dono projects ke numbers alag alag save karein.</p>
                     <div class="srow">
-                        <div class="sr-label"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-message-circle"></use></svg>WhatsApp Number</div>
-                        <div class="sr-help">User panel button ke liye number</div>
+                        <div class="sr-label"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-message-circle"></use></svg>Comaplin WhatsApp</div>
+                        <div class="sr-help">Comaplin user panel ke liye number</div>
                         <input type="tel" class="setting-input" id="supportWhatsapp" placeholder="919876543210">
                     </div>
                     <div class="srow">
+                        <div class="sr-label"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-message-circle"></use></svg>Startk Bet WhatsApp</div>
+                        <div class="sr-help">Startk Bet user panel ke liye number</div>
+                        <input type="tel" class="setting-input" id="supportWhatsappStartk" placeholder="919876543210">
+                    </div>
+                    <div class="srow">
                         <div class="srow-actions">
-                            <button class="btn btn-primary" id="saveContact" type="button"><svg class="btn-icon ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-save"></use></svg><span class="btn-label">Save</span></button>
+                            <button class="btn btn-primary" id="saveContact" type="button"><svg class="btn-icon ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-save"></use></svg><span class="btn-label">Save WhatsApp Settings</span></button>
                         </div>
                     </div>
                 </div>
@@ -1239,7 +1199,7 @@ SOFTWARE.
                 <!-- COMPLAINT DATA -->
                 <div class="card3d set-card compact-set">
                     <div class="set-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-files"></use></svg><h2>Complaint Data</h2></div>
-                    <p class="sc-sub" id="dataHelp">Comaplin complaints & JSON backup.</p>
+                    <p class="sc-sub" id="dataHelp">Comaplin + Startk Bet complaints & JSON backup.</p>
                     <div class="srow">
                         <div class="sr-top">
                             <div class="sr-txt">
@@ -1282,7 +1242,7 @@ SOFTWARE.
 <div class="pin-lock" id="pinLock" hidden>
     <div class="pin-card card3d">
         <div class="pin-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#lucide-shield-check"></use></svg></div>
-        <div class="pin-brand" id="pinBrand">Comaplin <span>Admin</span></div>
+        <div class="pin-brand" id="pinBrand">Complaint <span>Admin</span></div>
         <h1 id="pinTitle">Admin Lock</h1>
         <p id="pinDescription">Enter your 6-digit PIN</p>
         <form id="pinForm">
@@ -1589,6 +1549,69 @@ window.FIREBASE_CONFIG = {
         return function () {};
     };
 
+    /* ---------- COMBINED COMPLAINTS (both projects, no switch) ---------- */
+    function sortCombined(items) {
+        items.sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+        return items;
+    }
+
+    function combinedMode(modes, errors) {
+        if (errors.length) return 'local-fallback';
+        var localOnly = modes.every(function (mode) { return mode === 'local'; });
+        return localOnly ? 'local' : 'firestore';
+    }
+
+    window.crbGetAllComplaints = function (cb) {
+        var requests = ['comaplin', 'startk'].map(function (key) {
+            return new Promise(function (resolve) {
+                window.crbGetComplaints(key, function (items, mode, err) {
+                    resolve({ key: key, items: items || [], mode: mode, error: err || '' });
+                });
+            });
+        });
+        Promise.all(requests).then(function (results) {
+            var items = [], modes = [], errors = [];
+            results.forEach(function (result) {
+                items = items.concat(result.items);
+                modes.push(result.mode);
+                if (result.error) errors.push(result.error);
+            });
+            if (cb) cb(sortCombined(items), combinedMode(modes, errors), errors.join('; ') || undefined);
+        }).catch(function (err) {
+            if (cb) cb([], 'local', err.message || String(err));
+        });
+    };
+
+    window.crbWatchAllComplaints = function (cb) {
+        var latest = { comaplin: [], startk: [] };
+        var modes = { comaplin: 'local', startk: 'local' };
+        var errors = { comaplin: '', startk: '' };
+        var active = true;
+
+        function emit() {
+            if (!active) return;
+            var items = latest.comaplin.concat(latest.startk);
+            var errorList = [errors.comaplin, errors.startk].filter(Boolean);
+            if (cb) cb(sortCombined(items), combinedMode([modes.comaplin, modes.startk], errorList), errorList.join('; ') || undefined);
+        }
+
+        var unsubscribes = ['comaplin', 'startk'].map(function (key) {
+            return window.crbWatchComplaints(key, function (items, mode, err) {
+                latest[key] = items || [];
+                modes[key] = mode;
+                errors[key] = err || '';
+                emit();
+            });
+        });
+
+        return function () {
+            active = false;
+            unsubscribes.forEach(function (unsubscribe) {
+                if (typeof unsubscribe === 'function') unsubscribe();
+            });
+        };
+    };
+
     /* ---------- STATS ---------- */
     window.crbGetStats = function (key, cb) {
         var a = args(key, cb);
@@ -1716,7 +1739,7 @@ window.FIREBASE_CONFIG = {
 
 <script>
 /* ==========================================================
-   ADMIN APP — shared mobile UI with Comaplin + Startk Bet tabs
+   ADMIN APP — shared mobile UI with combined Comaplin + Startk Bet complaints
    ========================================================== */
 (function () {
     var $ = function (id) { return document.getElementById(id); };
@@ -1727,8 +1750,6 @@ window.FIREBASE_CONFIG = {
     var tabHome = $('tabHome'), tabSettings = $('tabSettings'), tabbar = $('tabbar');
     var modeBadge = $('modeBadge');
     var detailContent = $('detailContent'), detailBackBtn = $('detailBackBtn');
-    var appLogo = $('appLogo'), appBrandName = $('appBrandName'), homeTitle = $('homeTitle');
-    var projectTabs = Array.prototype.slice.call(document.querySelectorAll('[data-project-tab]'));
 
     /* ---------- home refs ---------- */
     var listEl = $('complaintList'), emptyEl = $('emptyState'),
@@ -1739,7 +1760,7 @@ window.FIREBASE_CONFIG = {
     var toast = $('toast');
 
     /* ---------- settings refs ---------- */
-    var supportWhatsapp = $('supportWhatsapp');
+    var supportWhatsapp = $('supportWhatsapp'), supportWhatsappStartk = $('supportWhatsappStartk');
     var saveContact = $('saveContact'), storedCount = $('storedCount');
     var telegramFields = $('telegramFields'), telegramBotToken = $('telegramBotToken'),
         telegramChatId = $('telegramChatId'), saveTelegram = $('saveTelegram'),
@@ -1752,20 +1773,17 @@ window.FIREBASE_CONFIG = {
     var modePill = $('modePill'), modeText = $('modeText'), modeHelp = $('modeHelp');
     var dataHelp = $('dataHelp');
 
-    var PROJECT_STORAGE_KEY = 'crb_admin_project_v1';
     var PIN_STORAGE_KEY = 'crorebet_admin_pin_fingerprint_v1';
     var PIN_UNLOCK_KEY = 'crorebet_admin_pin_unlocked_v1';
     var all = [];
     var appStarted = false;
     var currentDetailId = null;
-    var currentProjectKey = window.crbCurrentProjectKey ? crbCurrentProjectKey() : 'comaplin';
     var currentUnsubscribe = null;
     var loadSequence = 0;
     var pinLock = $('pinLock'), pinForm = $('pinForm'), pinInput = $('pinInput'),
         pinConfirmInput = $('pinConfirmInput'), pinUnlockBtn = $('pinUnlockBtn'),
         pinStatus = $('pinStatus'), pinTitle = $('pinTitle'),
-        pinDescription = $('pinDescription'), pinSubmitLabel = $('pinSubmitLabel'),
-        pinBrand = $('pinBrand');
+        pinDescription = $('pinDescription'), pinSubmitLabel = $('pinSubmitLabel');
     var pinMode = 'unlock';
     var runtimePin = '';
     var lastConfigRaw = '';
@@ -1775,12 +1793,8 @@ window.FIREBASE_CONFIG = {
     /* ==========================================================
        PROJECT + VIEW HELPERS
        ========================================================== */
-    function projectKey(key) {
-        return window.crbProjects && window.crbProjects[key] ? key : 'comaplin';
-    }
-
     function projectFor(key) {
-        return window.crbProjectFor ? crbProjectFor(key || currentProjectKey) : { key: 'comaplin', name: 'Comaplin', collection: 'complaints', logo: 'assets/crorebet-logo.png' };
+        return window.crbProjectFor ? crbProjectFor(key || 'comaplin') : { key: 'comaplin', name: 'Comaplin', collection: 'complaints', logo: 'assets/crorebet-logo.png' };
     }
 
     function settingsKey(key) {
@@ -1821,29 +1835,6 @@ window.FIREBASE_CONFIG = {
         goPage('home');
     });
 
-    projectTabs.forEach(function (button) {
-        button.addEventListener('click', function () {
-            selectProject(button.getAttribute('data-project-tab'));
-        });
-    });
-
-    function updateProjectUI() {
-        var project = projectFor(currentProjectKey);
-        appLogo.src = project.logo;
-        appLogo.alt = project.name + ' logo';
-        appLogo.classList.toggle('startk-logo', project.key === 'startk');
-        appBrandName.textContent = project.name + ' Admin';
-        homeTitle.textContent = project.name + ' Complaints';
-        dataHelp.textContent = project.name + ' complaints & JSON backup.';
-        pinBrand.innerHTML = esc(project.name) + ' <span>Admin</span>';
-        document.title = 'Admin — ' + project.name;
-        projectTabs.forEach(function (button) {
-            var active = button.getAttribute('data-project-tab') === currentProjectKey;
-            button.classList.toggle('active', active);
-            button.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-    }
-
     function showToast(msg) {
         toast.textContent = msg;
         toast.classList.add('show');
@@ -1864,38 +1855,14 @@ window.FIREBASE_CONFIG = {
     }
 
     /* ==========================================================
-       PROJECT SWITCHING + LOADING
+       COMBINED LOADING — both projects, no switch
        ========================================================== */
-    function selectProject(key) {
-        key = projectKey(key);
-        if (currentUnsubscribe) {
-            currentUnsubscribe();
-            currentUnsubscribe = null;
-        }
-        currentProjectKey = key;
-        window.crbAdminProjectKey = key;
-        try { localStorage.setItem(PROJECT_STORAGE_KEY, key); } catch (e) { /* local preference only */ }
-        all = [];
-        currentDetailId = null;
-        searchInput.value = '';
-        typeFilter.value = '';
-        loadSequence += 1;
-        updateProjectUI();
-        goPage('home');
-        renderMode();
-        loadSettings();
-        refreshCount();
-        watchProject();
-    }
-
-    function watchProject() {
-        var requestedKey = currentProjectKey;
-        if (!window.crbWatchComplaints) {
+    function watchCombined() {
+        if (!window.crbWatchAllComplaints) {
             load(false);
             return;
         }
-        currentUnsubscribe = crbWatchComplaints(requestedKey, function (items, mode, err) {
-            if (requestedKey !== currentProjectKey) return;
+        currentUnsubscribe = crbWatchAllComplaints(function (items, mode, err) {
             all = items;
             render();
             if (err) showToast('Could not reach Firestore — showing local data');
@@ -1959,7 +1926,7 @@ window.FIREBASE_CONFIG = {
     }
 
     function projectBadge(complaint) {
-        var project = projectFor(complaint.projectKey || currentProjectKey);
+        var project = projectFor(complaint.projectKey || 'comaplin');
         var logoClass = project.key === 'startk' ? 'startk-logo' : '';
         return '<div class="complaint-project"><img class="' + logoClass + '" src="' + esc(project.logo) + '" alt="' + esc(project.name) + ' logo"><span>' + esc(project.name) + '</span></div>';
     }
@@ -1986,7 +1953,7 @@ window.FIREBASE_CONFIG = {
                 emptyText.textContent = 'Try a different search term or clear the filter.';
             } else {
                 emptyTitle.textContent = 'No complaints yet';
-                emptyText.textContent = 'New ' + projectFor(currentProjectKey).name + ' complaints will appear here.';
+                emptyText.textContent = 'New complaints will appear here.';
             }
             return;
         }
@@ -2054,7 +2021,7 @@ window.FIREBASE_CONFIG = {
         var type = c.problemType || (isAccount ? 'Account Problem' : c.type + ' Problem');
         var status = c.problemStatus || c.status || c.problem || '';
         var amountLabel = isAccount ? 'Account Details' : (c.type === 'Deposit' ? 'Deposit Amount' : 'Withdrawal Amount');
-        var project = projectFor(c.projectKey || currentProjectKey);
+        var project = projectFor(c.projectKey || 'comaplin');
         var fields = [
             { label: 'Project', value: project.name },
             { label: 'Reference ID', value: c.ref },
@@ -2120,18 +2087,16 @@ window.FIREBASE_CONFIG = {
         if (!complaint || !complaint.id || !button) return;
         // Exactly one confirmation; the data layer never asks again.
         if (!confirm('Delete complaint ' + (complaint.ref || '') + '? This cannot be undone.')) return;
-        var requestedKey = complaint.projectKey || currentProjectKey;
+        var requestedKey = complaint.projectKey || 'comaplin';
         button.disabled = true;
         crbDeleteComplaint(complaint.id, function (res) {
             button.disabled = false;
             if (res.ok) {
                 showToast('Complaint deleted');
                 currentDetailId = null;
-                if (requestedKey === currentProjectKey) {
-                    goPage('home');
-                    load(false);
-                    refreshCount();
-                }
+                goPage('home');
+                load(false);
+                refreshCount();
             } else {
                 console.error('Could not delete complaint:', res.error);
                 showToast('Could not delete complaint — try again');
@@ -2215,12 +2180,11 @@ window.FIREBASE_CONFIG = {
     $('refreshBtn').addEventListener('click', function () { load(true); });
 
     function load(showSpinner) {
-        var requestedKey = currentProjectKey;
         var sequence = ++loadSequence;
         emptyEl.classList.remove('show');
         listEl.innerHTML = '<div class="loading-row"><div class="lr-spin"></div>Loading complaints...</div>';
-        crbGetComplaints(requestedKey, function (items, mode, err) {
-            if (requestedKey !== currentProjectKey || sequence !== loadSequence) return;
+        crbGetAllComplaints(function (items, mode, err) {
+            if (sequence !== loadSequence) return;
             all = items;
             render();
             if (err) showToast('Could not reach Firestore — showing local data');
@@ -2294,74 +2258,81 @@ window.FIREBASE_CONFIG = {
     });
 
     function loadSettings() {
-        var requestedKey = currentProjectKey;
-        var s = {};
-        try { s = JSON.parse(localStorage.getItem(settingsKey(requestedKey))) || {}; } catch (e) { s = {}; }
-        supportWhatsapp.value = s.number || '';
+        var comaplinSettings = {}, startkSettings = {};
+        try { comaplinSettings = JSON.parse(localStorage.getItem(settingsKey('comaplin'))) || {}; } catch (e) { comaplinSettings = {}; }
+        try { startkSettings = JSON.parse(localStorage.getItem(settingsKey('startk'))) || {}; } catch (e) { startkSettings = {}; }
+        supportWhatsapp.value = comaplinSettings.number || '';
+        supportWhatsappStartk.value = startkSettings.number || '';
         var db = firebaseDb();
         if (!db) return;
-        db.collection('settings').doc(whatsappDocument(requestedKey)).get().then(function (docSnap) {
-            if (requestedKey !== currentProjectKey) return;
-            if (docSnap.exists && docSnap.data().number) supportWhatsapp.value = docSnap.data().number;
-        }).catch(function (err) { console.error('WhatsApp settings read failed:', err); });
+        ['comaplin', 'startk'].forEach(function (key) {
+            db.collection('settings').doc(whatsappDocument(key)).get().then(function (docSnap) {
+                var input = key === 'startk' ? supportWhatsappStartk : supportWhatsapp;
+                if (docSnap.exists && docSnap.data().number) input.value = docSnap.data().number;
+            }).catch(function (err) { console.error('WhatsApp settings read failed:', err); });
+        });
     }
 
     function renderMode() {
         var mode = crbMode();
         var reason = crbModeReason();
-        var project = projectFor(currentProjectKey);
         if (mode === 'firestore') {
             modeText.textContent = 'Firestore';
             modePill.className = 'status-pill ok';
-            modeHelp.textContent = project.name + ' · ' + project.collection;
+            modeHelp.textContent = 'Comaplin + Startk Bet · complaints + startk_complaints';
         } else {
             modeText.textContent = 'Local Storage';
             modePill.className = 'status-pill warn';
-            modeHelp.textContent = reason === 'sdk' ? 'Firebase unavailable — local storage' : 'Local browser storage · ' + project.collection;
+            modeHelp.textContent = reason === 'sdk' ? 'Firebase unavailable — local storage for both projects' : 'Local browser storage · both projects';
         }
-        dataHelp.textContent = project.name + ' complaints & JSON backup.';
+        dataHelp.textContent = 'Comaplin + Startk Bet complaints & JSON backup.';
         updateBadge();
     }
 
     function refreshCount() {
-        var requestedKey = currentProjectKey;
-        crbGetComplaints(requestedKey, function (list) {
-            if (requestedKey !== currentProjectKey) return;
+        crbGetAllComplaints(function (list) {
             var n = list.length;
             storedCount.textContent = n + (n === 1 ? ' complaint stored' : ' complaints stored');
         });
     }
 
     saveContact.addEventListener('click', function () {
-        var requestedKey = currentProjectKey;
-        var data = { number: supportWhatsapp.value.replace(/\D/g, '') };
-        try { localStorage.setItem(settingsKey(requestedKey), JSON.stringify(data)); }
-        catch (e) { alert('Could not save local settings.'); return; }
+        var values = {
+            comaplin: supportWhatsapp.value.replace(/\D/g, ''),
+            startk: supportWhatsappStartk.value.replace(/\D/g, '')
+        };
+        try {
+            localStorage.setItem(settingsKey('comaplin'), JSON.stringify({ number: values.comaplin }));
+            localStorage.setItem(settingsKey('startk'), JSON.stringify({ number: values.startk }));
+        } catch (e) {
+            alert('Could not save local settings.');
+            return;
+        }
         var db = firebaseDb();
         if (!db) {
-            showToast('WhatsApp number saved in this browser');
+            showToast('WhatsApp numbers saved in this browser');
             return;
         }
         saveContact.disabled = true;
         setButtonLabel(saveContact, 'Saving...');
-        db.collection('settings').doc(whatsappDocument(requestedKey)).set({
-            number: data.number,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true }).then(function () {
-            if (requestedKey === currentProjectKey) showToast('WhatsApp number saved');
+        Promise.all(['comaplin', 'startk'].map(function (key) {
+            return db.collection('settings').doc(whatsappDocument(key)).set({
+                number: values[key],
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+        })).then(function () {
+            showToast('WhatsApp numbers saved');
         }).catch(function (err) {
             console.error('WhatsApp settings save failed:', err);
-            if (requestedKey === currentProjectKey) showToast('Save failed — local copy saved');
+            showToast('Save failed — local copies saved');
         }).finally(function () {
             saveContact.disabled = false;
-            setButtonLabel(saveContact, 'Save');
+            setButtonLabel(saveContact, 'Save WhatsApp Settings');
         });
     });
 
     exportBtn.addEventListener('click', function () {
-        var requestedKey = currentProjectKey;
-        crbGetComplaints(requestedKey, function (data) {
-            if (requestedKey !== currentProjectKey) return;
+        crbGetAllComplaints(function (data) {
             if (!data.length) {
                 alert('There are no complaints to export.');
                 return;
@@ -2371,7 +2342,7 @@ window.FIREBASE_CONFIG = {
             var a = document.createElement('a');
             var d = new Date();
             a.href = url;
-            a.download = (requestedKey === 'startk' ? 'startk-bet' : 'comaplin') + '-complaints-' + d.getFullYear() + '-' +
+            a.download = 'combined-complaints-' + d.getFullYear() + '-' +
                 String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '.json';
             document.body.appendChild(a);
             a.click();
@@ -2588,7 +2559,11 @@ window.FIREBASE_CONFIG = {
        ========================================================== */
     function startApp() {
         updateBadge();
-        selectProject(currentProjectKey);
+        goPage('home');
+        renderMode();
+        loadSettings();
+        refreshCount();
+        watchCombined();
     }
 
     function boot() {

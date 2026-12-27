@@ -6,7 +6,7 @@ Sirf ek Firebase project use hota hai: **aabis-boy**. Dono user panels alag coll
 
 - **Comaplin user panel:** `comaplin-page/` — `index.html`, `deposit-problem/`, `withdrawal-problem/`, `account-problem/`
 - **Startk Bet user panel:** `startk-bet/` — same three forms, alag branding aur `startk_complaints` collection
-- **Shared admin:** `comaplin-page/admin/index.html` — ek hi mobile HTML UI with **Comaplin** aur **Startk Bet** tabs
+- **Shared admin:** `comaplin-page/admin/index.html` — ek hi mobile HTML UI with **combined home**; Comaplin/Startk Bet switch tabs nahi hain
 - **Admin PWA:** `admin/manifest.webmanifest`, `admin/sw.js`, `admin/pin-config.js`, `admin/icons/`, `admin/assets/`
 - **Firebase config:** dono user panels me `firebase-config.js`; admin me inline `window.FIREBASE_CONFIG`
 - **WhatsApp:** Comaplin `settings/whatsapp`, Startk Bet `settings/startk_whatsapp`
@@ -70,13 +70,14 @@ Bot token/chat ID browser localStorage me save nahi hote; function response me t
 
 **Security note:** `telegramSettings` HTTP function public POST save/update endpoint hai; production use se pehle secure authentication/access-code option ke saath replace karna recommended hai.
 
-## 3. Admin project tabs aur data isolation
+## 3. Admin combined home — koi project switch nahi
 
-- **Comaplin tab:** Firestore `complaints`; local fallback `crorebet_complaints_v1`.
-- **Startk Bet tab:** Firestore `startk_complaints`; local fallback `startk_bet_complaints_v1`.
-- Tab switch par purana Firestore listener unsubscribe hota hai aur sirf selected project ka data load hota hai.
-- Har complaint card aur detail view me project name/logo show hota hai. Collection membership authoritative hai; record ka project label usse override nahi kar sakta.
-- Search, filters, stats, JSON export aur individual delete selected project tak limited hain.
+- Admin home page mein **dono projects ka data ek saath** show hota hai: Firestore `complaints` + `startk_complaints`, aur local fallback `crorebet_complaints_v1` + `startk_bet_complaints_v1`.
+- Comaplin/Startk Bet upper switch tabs completely remove hain; koi tab switch karne ki zaroorat nahi hai.
+- Har complaint card aur detail view me us record ke **apne project ka name/logo** show hota hai. Collection membership authoritative hai; record ka project label usse override nahi kar sakta.
+- Admin **header, favicon aur PWA icons Crorebet branding** use karte hain. Startk Bet logo sirf Startk Bet complaint cards/details par show hota hai; combined home mein koi header switch nahi hai.
+- Search, filters, stats aur JSON export combined list par kaam karte hain. Individual delete record ke apne project collection/local list par hota hai; dusre project ka data affect nahi hota.
+- Settings page par **Comaplin WhatsApp** aur **Startk Bet WhatsApp** dono numbers ke alag fields hain; ek save button dono project settings save karta hai, switch ki zaroorat nahi hai.
 - Copy buttons **sirf Mobile Number, Email ID, UID / Code** ke liye hain. Har delete ke liye exactly ek confirmation hoti hai.
 - Detail view available raw fields, screenshot, record ID aur delete action show karta hai.
 
