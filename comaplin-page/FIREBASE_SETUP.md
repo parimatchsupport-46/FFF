@@ -1,0 +1,125 @@
+# Comaplin + Startk Bet Complaint Projects
+
+Sirf ek Firebase project use hota hai: **aabis-boy**. Dono user panels alag collections use karte hain; existing Comaplin records `complaints` collection me hi rahenge.
+
+## Projects aur files
+
+- **Comaplin user panel:** `comaplin-page/` — `index.html`, `deposit-problem/`, `withdrawal-problem/`, `account-problem/`
+- **Startk Bet user panel:** `startk-bet/` — same three forms, alag branding aur `startk_complaints` collection
+- **Shared admin:** `comaplin-page/admin/index.html` — ek hi mobile HTML UI with **Comaplin** aur **Startk Bet** tabs
+- **Admin PWA:** `admin/manifest.webmanifest`, `admin/sw.js`, `admin/pin-config.js`, `admin/icons/`, `admin/assets/`
+- **Firebase config:** dono user panels me `firebase-config.js`; admin me inline `window.FIREBASE_CONFIG`
+- **WhatsApp:** Comaplin `settings/whatsapp`, Startk Bet `settings/startk_whatsapp`
+- **Telegram backend:** `functions/index.js`
+
+Startk Bet ka supplied logo apply kar diya gaya hai. Original `logo.webp` artwork ko black background ke saath PNG mein save kiya gaya hai taaki white “STARTK” lettering white panels par bhi visible rahe: `startk-bet/logo.png` aur `comaplin-page/admin/assets/startk-bet-logo.png`. CROREBET ka logo Startk Bet ke liye use nahi kiya gaya.
+
+## 1. Firestore rules publish karein
+
+Firebase Console me **aabis-boy** → **Firestore Database → Rules** me `firestore.rules` ka poora text paste karke **Publish** kijiye. `firebase-rules.txt` bhi same raw paste-ready rules ka copy hai.
+
+- `complaints`: Comaplin user panel aur shared admin.
+- `startk_complaints`: Startk Bet user panel aur shared admin.
+- `settings/whatsapp` aur `settings/startk_whatsapp`: alag project WhatsApp settings.
+- `settings/telegram`: client se read/write **deny**. Bot token/chat ID sirf Cloud Function (Admin SDK) access karega.
+- Baaki collections deny hain.
+
+## 2. Telegram setup — backend only
+
+Dono collections par alag Firestore create triggers hain:
+
+- `telegramComplaintNotification` → `complaints/{complaintId}`
+- `telegramStartkComplaintNotification` → `startk_complaints/{complaintId}`
+
+Dono same dynamic `complaintMessage` layout use karte hain. User panel forms ab frontend Telegram request nahi bhejte, isliye Cloud Function trigger ke saath duplicate delivery nahi hoti. `telegram-notify.js` placeholder helper file local testing ke liye retain hai, lekin forms me include nahi hai.
+
+### A. Bot aur chat ID
+
+1. BotFather se bot banakar bot token note kijiye.
+2. Admin chat/channel ka chat ID note kijiye.
+3. Pehle expose hue token ko BotFather me **/revoke** se rotate kijiye; real token public frontend JS me mat rakhein.
+
+### B. Firebase Functions deploy karein
+
+Firebase CLI installed aur logged in hona chahiye. Project root `comaplin-page` se:
+
+```bash
+firebase login
+firebase use aabis-boy
+cd functions
+npm install
+cd ..
+firebase deploy --only firestore:rules,functions
+```
+
+Functions ke liye Firebase project par **Blaze plan** ki zaroorat ho sakti hai.
+
+Settings function URL:
+
+`https://us-central1-aabis-boy.cloudfunctions.net/telegramSettings`
+
+Admin HTML isi project ID aur `us-central1` region se URL banata hai.
+
+### C. Admin se settings save/update karein
+
+1. Shared admin → **Settings** → **Telegram Notifications**.
+2. Bot token aur chat ID manually enter kijiye.
+3. **Save / Update Telegram Settings** par click kijiye.
+
+Bot token/chat ID browser localStorage me save nahi hote; function response me token return nahi hota. `settings/telegram` client Firestore rules me ab bhi `read, write: if false` hai.
+
+**Security note:** `telegramSettings` HTTP function public POST save/update endpoint hai; production use se pehle secure authentication/access-code option ke saath replace karna recommended hai.
+
+## 3. Admin project tabs aur data isolation
+
+- **Comaplin tab:** Firestore `complaints`; local fallback `crorebet_complaints_v1`.
+- **Startk Bet tab:** Firestore `startk_complaints`; local fallback `startk_bet_complaints_v1`.
+- Tab switch par purana Firestore listener unsubscribe hota hai aur sirf selected project ka data load hota hai.
+- Har complaint card aur detail view me project name/logo show hota hai. Collection membership authoritative hai; record ka project label usse override nahi kar sakta.
+- Search, filters, stats, JSON export aur individual delete selected project tak limited hain.
+- Copy buttons **sirf Mobile Number, Email ID, UID / Code** ke liye hain. Har delete ke liye exactly ek confirmation hoti hai.
+- Detail view available raw fields, screenshot, record ID aur delete action show karta hai.
+
+## 4. Admin PIN lock
+
+- `admin/pin-config.js` me `pin: ''` rakhne par pehli baar admin UI khud **new 6-digit PIN + confirmation** maangti hai.
+- Valid six-digit config PIN bhi use kiya ja sakta hai; purana placeholder `000000` accepted nahi hai.
+- Pehli baar setup/unlock ke baad usi browser me same PIN par auto-unlock hota hai. Plaintext PIN localStorage me save nahi hota; fingerprint aur unlock flag save hote hain.
+- `pin-config.js` me PIN change hone par page reload ya live config check par lock dobara aata hai; naya PIN enter karne par naya fingerprint save hota hai.
+- Ye client-side PIN hai: public JavaScript/local storage se use read/edit kiya ja sakta hai. Sensitive production admin ke liye server-side authentication better hai.
+
+## 5. Mobile PWA install
+
+Admin UI ek hi HTML page hai. Companion files:
+
+- `admin/manifest.webmanifest`
+- `admin/sw.js`
+- `admin/pin-config.js`
+- `admin/icons/` — 192px, 512px, maskable aur Apple touch icons
+- `admin/assets/` — Comaplin aur Startk Bet branding images
+
+Admin folder ko Vercel par deploy karne ke baad HTTPS par **Settings → Admin App → Install Admin App** use kijiye, ya mobile browser menu me **Add to Home Screen / Install app** choose kijiye. Service worker app shell ko cache karta hai; `pin-config.js` aur branding assets network-first hain taaki changes installed app me stale na rahein.
+
+## 6. Vercel manual deployment
+
+Static sites ke liye build step nahi hai. Firebase config already files me saved hai. Connector se deploy retry mat kijiye; manual deployment settings ye hain:
+
+### Comaplin help / user panel
+
+- Root Directory: `comaplin-page`
+- Build Command: blank
+- Output Directory: `.`
+
+### Startk Bet help / user panel
+
+- Root Directory: `startk-bet`
+- Build Command: blank
+- Output Directory: `.`
+
+### Shared admin
+
+- Root Directory: `comaplin-page/admin`
+- Build Command: blank
+- Output Directory: `.`
+
+Firebase Cloud Function ka deployment Vercel se alag hai; section 2 ke Firebase commands use kijiye.

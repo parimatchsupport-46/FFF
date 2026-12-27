@@ -1,0 +1,6 @@
+{
+  "name": "startk-bet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Startk Bet complaint user panel powered by Firebase Firestore"
+}

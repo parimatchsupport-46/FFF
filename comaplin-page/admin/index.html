@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Admin — Comaplin + Startk Bet</title>
+
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACmklEQVR4AYSVDZbbMAiEP/ZicU5m5WS7ORmdAcnWNq+vqoBhNKAfp+0X/x3xS1FZuUnvuKhJVAi+KuJxI9hx8jF2qnB0RVhZBFRIvirOhQrWLNuJf+HS5upX2S7dn+ihzb6lkOWpSFdNuRbNVSjnbNnUrNRxUr1BFxzilw3h1L1PmJuJQAQeVRydhQlLHdvSoRz0BmEmjnAAN7ep94UtP+krzWCKiWflDGKv2RuUNn8qwAG8pNVksEZgbMkJ2BTu6QXKBXHT+w14Tf5QfJSW4qwfKvYGKBlyAyLxRiLQojDiMfaCQM3tBpX/lIdRdfQQfqn4BeGuo/ulg3GKP4EHQorbjHkDPNQGBjXikPZRUE6YLi6kjbDYWpsVPpAPdyqxUQrYN0hzbzkLtcQQxiN+O2ey8EY2L48Uozmm5TpQP5Elq1sy6NVDwXUpp6msFybOVNnE+Ab8Nb6d9waWKZtB6PdUo4vY8a3f2Uuql4iPJ0IXOegxhF3pDxs6v3A2RiuEcmzSZ//EnUGRgJ9v30BUz9GhBRD6A5ubmAfgZ/BJD2E/4MJROfrHrkF7XfkUB0RvIsJVMyDspqc0apxqRjeGhZ/SvNlGf4Ob6MYqiJszcmM1xY2GbuPGxo6S5lPuLR7kkntsG8Q56aH4LlFwNw7cDI0fEuOtKaK4nDZT4hnzGxSTR4Vu9I3lyTqloze2RM/AG42UdWfTTmz+PTja1jcopYkynS57Mz2VGOU81ah+FXsrrUER2YHPsT0R/ts41MintR2quk4rXNVZvt3srWSe+iZY+u3/ZHxtn1JN46lGb23GNURcuEB1K8QSTk2tFI75DfAIwqEsN1zE5UpTLlfba20V5cXoG1TyUbBfeapLM/m7aF+8LlJk6eEPAAAA//9/LfWBAAAABklEQVQDAFEKzTnpFad0AAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Complaint Admin">
+<meta name="theme-color" content="#ffffff">
+
+<style>
+/* ==========================================================
+   SHARED COMPLAINT ADMIN — single-file mobile UI (light mode)
+   Palette: white · blue · green · red · black
+   Cards: 3D, ~90% sharp / 5–10% rounded corners
+   ========================================================== */
+
+:root{
+    --bg:#ffffff;
+    --bg-deep:#eceff3;
+    --surface-a:#ffffff;
+    --surface-b:#f7f9fb;
+    --sunken:#f4f6f9;
+    --line:#e2e6ec;
+    --line-soft:#edf0f4;
+    --txt:#0a0a0a;
+    --txt2:#4b5563;
+    --txt3:#8b929d;
+    --blue:#2563eb;
+    --blue-hi:#3b82f6;
+    --blue-deep:#1d4ed8;
+    --blue-slab:#1e40af;
+    --green:#16a34a;
+    --green-deep:#15803d;
+    --red:#dc2626;
+    --red-deep:#991b1b;
+    --r:8px;                      /* cards: mostly sharp, 5–10% round */
+    --shadow-card:
+        inset 0 1px 0 #ffffff,
+        inset 0 -1px 0 rgba(0,0,0,.05),
+        0 12px 24px rgba(0,0,0,.09),
+        0 2px 6px rgba(0,0,0,.05);
+    --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+[hidden]{display:none !important}
+
+html{background:var(--bg-deep)}
+
+body{
+    background:var(--bg-deep);
+    color:var(--txt);
+    font-family:var(--font);
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+    min-height:100vh;
+    min-height:100dvh;
+}
+
+::selection{background:rgba(37,99,235,.25);color:#000}
+
+button{font-family:inherit}
+
+/* ---------- Phone column (mobile layout everywhere) ---------- */
+.phone{
+    position:relative;
+    width:100%;
+    max-width:430px;
+    margin:0 auto;
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    background:
+        radial-gradient(900px 380px at 50% -8%, rgba(37,99,235,.05), transparent 62%),
+        var(--bg);
+}
+
+@media (min-width:470px){
+    .phone{
+        border-left:1px solid var(--line);
+        border-right:1px solid var(--line);
+        box-shadow:0 0 60px rgba(0,0,0,.15);
+    }
+}
+
+.view{width:100%;flex:1;display:flex;flex-direction:column}
+.view[hidden]{display:none}
+
+/* ==========================================================
+   3D CARD BASE — the signature shape of this panel
+   ========================================================== */
+.card3d{
+    background:linear-gradient(180deg,var(--surface-a) 0%,var(--surface-b) 100%);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    box-shadow:var(--shadow-card);
+    position:relative;
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ==========================================================
+   BUTTONS — extruded 3D (slab under the button, sinks on press)
+   ========================================================== */
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:none;
+    border-radius:var(--r);
+    font-size:.92rem;
+    font-weight:750;
+    padding:13px 24px;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease, background-color .15s ease, color .15s ease, border-color .15s ease;
+    user-select:none;
+}
+
+.btn-primary{
+    background:linear-gradient(180deg,var(--blue-hi),var(--blue));
+    color:#ffffff;
+    border:1px solid var(--blue-deep);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.4),
+        0 4px 0 var(--blue-slab),
+        0 9px 18px rgba(30,64,175,.3);
+}
+.btn-primary:hover{background:linear-gradient(180deg,#4f8df7,#2f6fec)}
+.btn-primary:active{
+    transform:translateY(3px);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.4),
+        0 1px 0 var(--blue-slab),
+        0 3px 7px rgba(30,64,175,.28);
+}
+.btn-primary:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+.btn-ghost{
+    background:linear-gradient(180deg,#ffffff,#f1f3f6);
+    color:var(--txt);
+    border:1px solid var(--line);
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 3px 0 #d5dae1,
+        0 7px 14px rgba(0,0,0,.08);
+}
+.btn-ghost:hover{color:var(--blue);border-color:#b9cef9}
+.btn-ghost:active{
+    transform:translateY(2px);
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 1px 0 #d5dae1;
+}
+.btn-ghost:disabled{opacity:.55;cursor:not-allowed}
+
+.btn-danger{
+    background:linear-gradient(180deg,#ef4444,var(--red));
+    color:#ffffff;
+    border:1px solid #b91c1c;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.35),
+        0 4px 0 var(--red-deep),
+        0 8px 16px rgba(153,27,27,.28);
+}
+.btn-danger:hover{background:linear-gradient(180deg,#f25c5c,#e03131);color:#ffffff}
+.btn-danger:active{
+    transform:translateY(3px);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.35),
+        0 1px 0 var(--red-deep),
+        0 3px 7px rgba(153,27,27,.25);
+}
+
+/* ==========================================================
+   APP BAR
+   ========================================================== */
+.appbar{
+    position:sticky;
+    top:0;
+    z-index:60;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 14px;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 8px 22px rgba(0,0,0,.07);
+}
+
+.appbar .brand{
+    flex:1;
+    min-width:0;
+    font-size:.98rem;
+    font-weight:800;
+    letter-spacing:-.2px;
+    color:var(--txt);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.appbar .brand span{color:var(--blue)}
+
+.mode-badge{
+    flex-shrink:0;
+    font-size:.62rem;
+    font-weight:800;
+    padding:5px 9px;
+    border-radius:6px;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+    background:var(--sunken);
+    color:var(--txt2);
+    border:1px solid var(--line);
+}
+.mode-badge.firestore{background:rgba(22,163,74,.1);color:var(--green-deep);border-color:rgba(22,163,74,.35)}
+.mode-badge.local{background:rgba(0,0,0,.06);color:#111111;border-color:rgba(0,0,0,.18)}
+
+/* ==========================================================
+   CONTENT + PAGES
+   ========================================================== */
+.content{
+    flex:1;
+    padding:18px 14px 104px;
+}
+.page[hidden]{display:none}
+
+.page-head{margin-bottom:16px}
+.page-head h1{
+    font-size:1.32rem;
+    font-weight:800;
+    letter-spacing:-.3px;
+    color:var(--txt);
+}
+.page-head h1 span{color:var(--blue)}
+.page-head p{
+    font-size:.84rem;
+    color:var(--txt2);
+    margin-top:4px;
+    line-height:1.5;
+}
+
+/* ---------- Stat cards ---------- */
+.stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+    margin-bottom:14px;
+}
+.stat{
+    padding:15px 15px 14px;
+    overflow:hidden;
+}
+.stat::after{
+    content:"";
+    position:absolute;
+    top:0;left:8px;right:8px;
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(0,0,0,.1),transparent);
+}
+.stat .stat-label{
+    font-size:.66rem;
+    font-weight:800;
+    color:var(--txt3);
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    margin-bottom:7px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.stat .stat-value{
+    font-size:1.75rem;
+    font-weight:850;
+    line-height:1.05;
+    letter-spacing:-.5px;
+    color:var(--txt);
+}
+.stat.accent .stat-value{
+    color:var(--blue);
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar{margin-bottom:14px;padding:13px}
+
+.admin-search{position:relative;margin-bottom:10px}
+.admin-search .s-icon{
+    position:absolute;
+    left:13px;top:50%;
+    transform:translateY(-50%);
+    width:16px;height:16px;
+    color:var(--txt3);
+    pointer-events:none;
+}
+.admin-search input{
+    width:100%;
+    padding:12px 13px 12px 38px;
+    font-size:16px;
+    font-family:inherit;
+    color:var(--txt);
+    background:var(--sunken);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    outline:none;
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.06), inset 0 -1px 0 #ffffff;
+    transition:border-color .18s ease, box-shadow .18s ease;
+}
+.admin-search input::placeholder{color:#9aa1ab}
+.admin-search input:focus{
+    border-color:var(--blue);
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.05), 0 0 0 3px rgba(37,99,235,.18);
+}
+
+.toolbar-row{display:flex;gap:9px}
+.toolbar-row select{flex:1;min-width:0}
+
+.admin-filter{
+    padding:11px 32px 11px 12px;
+    font-size:.86rem;
+    font-family:inherit;
+    color:var(--txt);
+    background-color:var(--sunken);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    outline:none;
+    cursor:pointer;
+    appearance:none;
+    -webkit-appearance:none;
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.05);
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2.5' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 11px center;
+}
+.admin-filter:focus{border-color:var(--blue)}
+.admin-filter option{background:#ffffff;color:#111111}
+
+.toolbar-row .btn{flex-shrink:0;padding:11px 16px;font-size:.86rem}
+
+/* ==========================================================
+   COMPLAINT CARDS
+   ========================================================== */
+.list{display:flex;flex-direction:column;gap:12px}
+
+.complaint{
+    overflow:hidden;
+    transition:border-color .18s ease, box-shadow .18s ease;
+}
+.complaint:hover{border-color:#b9cef9}
+.complaint.open{
+    border-color:var(--blue);
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        inset 0 -1px 0 rgba(0,0,0,.05),
+        0 14px 30px rgba(0,0,0,.12),
+        0 0 0 1px rgba(37,99,235,.25);
+}
+
+.cc-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:9px 10px;
+    padding:14px;
+    cursor:pointer;
+    user-select:none;
+    transition:background-color .15s ease;
+}
+.cc-head:hover{background:rgba(0,0,0,.02)}
+.cc-head:active{background:rgba(0,0,0,.04)}
+
+.chip{
+    font-size:.64rem;
+    font-weight:850;
+    padding:5px 9px;
+    border-radius:6px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    border:1px solid transparent;
+    flex-shrink:0;
+}
+.chip.deposit{background:rgba(37,99,235,.1);color:var(--blue-deep);border-color:rgba(37,99,235,.35)}
+.chip.withdrawal{background:rgba(22,163,74,.1);color:var(--green-deep);border-color:rgba(22,163,74,.35)}
+.chip.email{background:rgba(0,0,0,.07);color:#111111;border-color:rgba(0,0,0,.2)}
+
+.cc-ref{
+    flex:1;
+    min-width:0;
+    font-size:.9rem;
+    font-weight:800;
+    letter-spacing:.3px;
+    color:var(--txt);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.cc-arrow{
+    width:17px;height:17px;
+    color:var(--txt3);
+    flex-shrink:0;
+    transform:rotate(-90deg);
+    transition:transform .25s ease, color .15s ease;
+}
+.complaint.open .cc-arrow{transform:rotate(-90deg);color:var(--blue)}
+
+.cc-meta{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+.cc-name{
+    font-size:.83rem;
+    color:var(--txt2);
+    min-width:0;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.cc-time{
+    font-size:.72rem;
+    color:var(--txt3);
+    white-space:nowrap;
+    flex-shrink:0;
+}
+
+/* body */
+.cc-body{
+    display:none;
+    border-top:1px solid var(--line-soft);
+    padding:8px 14px 14px;
+    background:#fafbfc;
+}
+.complaint.open .cc-body{display:block}
+
+.cc-grid{display:flex;flex-direction:column}
+
+.cc-field{
+    padding:10px 0;
+    border-bottom:1px dashed rgba(0,0,0,.1);
+}
+.cc-field:last-child{border-bottom:none}
+
+.cc-field .f-label{
+    font-size:.64rem;
+    font-weight:800;
+    color:var(--txt3);
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    margin-bottom:4px;
+}
+.cc-field .f-value{
+    font-size:.9rem;
+    font-weight:600;
+    color:var(--txt);
+    word-break:break-word;
+    display:flex;
+    align-items:center;
+    flex-wrap:nowrap;
+    gap:12px;
+    line-height:1.5;
+}
+.cc-field .f-value > span:first-child{
+    flex:1 1 auto;
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+.cc-field .f-value > .copy-btn{
+    margin-left:auto;
+    flex:0 0 27px;
+}
+.cc-field .f-value.empty{color:#a6acb5;font-weight:400}
+
+/* copy button */
+.copy-btn{
+    flex-shrink:0;
+    width:27px;height:27px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,#ffffff,#f1f3f6);
+    border-radius:6px;
+    color:#6b7280;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:inset 0 1px 0 #ffffff, 0 2px 0 #d5dae1;
+    transition:color .15s ease, border-color .15s ease, transform .1s ease;
+}
+.copy-btn:hover{color:var(--blue);border-color:#b9cef9}
+.copy-btn:active{transform:translateY(1px)}
+.copy-btn.copied{color:var(--green);border-color:rgba(22,163,74,.5)}
+.copy-btn svg{width:13px;height:13px}
+
+/* screenshot */
+.cc-image-wrap{
+    margin-top:12px;
+    padding-top:12px;
+    border-top:1px dashed rgba(0,0,0,.1);
+}
+.cc-image-wrap .img-label{
+    font-size:.64rem;
+    font-weight:800;
+    color:var(--txt3);
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    margin-bottom:8px;
+}
+.cc-image-wrap img{
+    max-width:180px;
+    max-height:140px;
+    border-radius:6px;
+    border:1px solid var(--line);
+    cursor:zoom-in;
+    display:block;
+    background:#f6f7f9;
+    box-shadow:0 6px 14px rgba(0,0,0,.12);
+}
+.no-image{font-size:.82rem;color:#a6acb5}
+
+/* loading */
+.loading-row{
+    text-align:center;
+    padding:46px 16px;
+    color:var(--txt3);
+    font-size:.88rem;
+}
+.loading-row .lr-spin{
+    width:26px;height:26px;
+    margin:0 auto 14px;
+    border:3px solid #e2e6ec;
+    border-top-color:var(--blue);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+
+/* empty state */
+.empty{
+    display:none;
+    padding:46px 24px;
+    text-align:center;
+    border-style:dashed;
+    background:#fbfcfd;
+}
+.empty.show{display:block}
+.empty .es-icon{
+    width:56px;height:56px;
+    margin:0 auto 16px;
+    border-radius:var(--r);
+    background:var(--sunken);
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#9aa1ab;
+    box-shadow:inset 0 1px 0 #ffffff, 0 6px 14px rgba(0,0,0,.06);
+}
+.empty h3{font-size:1rem;font-weight:750;color:var(--txt);margin-bottom:6px}
+.empty p{font-size:.85rem;color:var(--txt2);line-height:1.6;max-width:300px;margin:0 auto}
+
+/* ==========================================================
+   SETTINGS
+   ========================================================== */
+.set-card{padding:20px 18px;margin-bottom:14px}
+.set-card h2{font-size:1.02rem;font-weight:800;letter-spacing:-.2px;color:var(--txt)}
+.set-card .sc-sub{
+    font-size:.83rem;
+    color:var(--txt2);
+    margin:5px 0 16px;
+    line-height:1.6;
+}
+
+.srow{
+    padding:13px 0;
+    border-bottom:1px solid rgba(0,0,0,.07);
+}
+.srow:last-child{border-bottom:none;padding-bottom:2px}
+.srow .sr-label{font-size:.9rem;font-weight:700;color:var(--txt);margin-bottom:3px}
+.srow .sr-help{font-size:.79rem;color:var(--txt3);line-height:1.55}
+.srow .sr-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+.srow .sr-top .sr-txt{min-width:0}
+
+.status-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-size:.78rem;
+    font-weight:800;
+    padding:6px 12px;
+    border-radius:6px;
+    border:1px solid transparent;
+    flex-shrink:0;
+}
+.status-pill.ok{background:rgba(22,163,74,.1);color:var(--green-deep);border-color:rgba(22,163,74,.35)}
+.status-pill.warn{background:rgba(0,0,0,.06);color:#111111;border-color:rgba(0,0,0,.2)}
+.status-pill.err{background:rgba(220,38,38,.1);color:#b91c1c;border-color:rgba(220,38,38,.35)}
+.status-pill .pill-dot{
+    width:7px;height:7px;
+    border-radius:50%;
+    background:currentColor;
+}
+
+.setting-input{
+    width:100%;
+    margin-top:9px;
+    padding:12px 13px;
+    font-size:16px;
+    font-family:inherit;
+    color:var(--txt);
+    background:var(--sunken);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    outline:none;
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.06), inset 0 -1px 0 #ffffff;
+    transition:border-color .18s ease, box-shadow .18s ease;
+}
+.setting-input::placeholder{color:#9aa1ab}
+.setting-input:focus{
+    border-color:var(--blue);
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.05), 0 0 0 3px rgba(37,99,235,.18);
+}
+
+.srow-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}
+.srow-actions .btn{flex:1;min-width:130px;padding:12px 16px}
+
+.setup-steps{
+    counter-reset:s;
+    list-style:none;
+    margin-top:12px;
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+}
+.setup-steps li{
+    counter-increment:s;
+    position:relative;
+    padding-left:36px;
+    font-size:.85rem;
+    color:var(--txt2);
+    line-height:1.6;
+}
+.setup-steps li::before{
+    content:counter(s);
+    position:absolute;
+    left:0;top:0;
+    width:23px;height:23px;
+    border-radius:6px;
+    background:rgba(37,99,235,.1);
+    border:1px solid rgba(37,99,235,.45);
+    color:var(--blue-deep);
+    font-size:.74rem;
+    font-weight:850;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 2px 0 rgba(0,0,0,.06);
+}
+.setup-steps li strong{color:var(--txt)}
+
+code{
+    background:rgba(37,99,235,.08);
+    border:1px solid rgba(37,99,235,.25);
+    color:var(--blue-deep);
+    padding:1px 6px;
+    border-radius:5px;
+    font-size:.84em;
+    font-family:inherit;
+}
+
+/* ==========================================================
+   BOTTOM TAB BAR (mobile app nav)
+   ========================================================== */
+.tabbar{
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    max-width:430px;
+    z-index:70;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    padding:9px 12px calc(11px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.97);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    box-shadow:0 -10px 26px rgba(0,0,0,.1);
+}
+.tabbar[hidden]{display:none}
+
+.tab{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    padding:9px 4px 7px;
+    background:linear-gradient(180deg,#ffffff,#f1f3f6);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    color:#6b7280;
+    font-size:.68rem;
+    font-weight:800;
+    letter-spacing:.3px;
+    cursor:pointer;
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 3px 0 #d5dae1,
+        0 6px 12px rgba(0,0,0,.07);
+    transition:transform .12s ease, box-shadow .12s ease, color .15s ease;
+}
+.tab svg{width:19px;height:19px}
+.tab:active{
+    transform:translateY(2px);
+    box-shadow:inset 0 1px 0 #ffffff, 0 1px 0 #d5dae1;
+}
+.tab.active{
+    color:var(--blue);
+    background:linear-gradient(180deg,rgba(37,99,235,.12),rgba(37,99,235,.05));
+    border-color:rgba(37,99,235,.45);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.9),
+        0 3px 0 #b9cef9,
+        0 8px 16px rgba(37,99,235,.18);
+}
+
+/* ==========================================================
+   LIGHTBOX + TOAST
+   ========================================================== */
+.lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    z-index:999;
+    cursor:zoom-out;
+}
+.lightbox.show{display:flex}
+.lightbox img{
+    max-width:100%;
+    max-height:100%;
+    border-radius:var(--r);
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 24px 60px rgba(0,0,0,.5);
+}
+
+.toast{
+    position:fixed;
+    bottom:96px;
+    left:50%;
+    transform:translateX(-50%) translateY(18px);
+    background:#111111;
+    color:#ffffff;
+    padding:12px 22px;
+    border-radius:var(--r);
+    font-size:.86rem;
+    font-weight:700;
+    max-width:86%;
+    text-align:center;
+    box-shadow:0 14px 30px rgba(0,0,0,.3);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    z-index:2000;
+}
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+
+/* ---------- Inline Lucide icons ---------- */
+.lucide-sprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.ui-icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-icon{width:16px;height:16px;flex:none}
+.appbar-icon{width:21px;height:21px;color:var(--blue);filter:drop-shadow(0 2px 0 rgba(37,99,235,.16))}
+.page-title{display:flex;align-items:center;gap:9px}
+.page-title>.ui-icon{width:22px;height:22px;color:var(--blue)}
+.stat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.stat-head .stat-label{margin-bottom:0}
+.stat-icon{width:31px;height:31px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(37,99,235,.1);color:var(--blue);border:1px solid rgba(37,99,235,.25);box-shadow:inset 0 1px 0 #ffffff,0 2px 0 rgba(37,99,235,.12)}
+.stat-icon .ui-icon{width:16px;height:16px}
+.stat:not(.accent) .stat-icon{background:rgba(22,163,74,.1);color:var(--green);border-color:rgba(22,163,74,.25);box-shadow:inset 0 1px 0 #ffffff,0 2px 0 rgba(22,163,74,.12)}
+.filter-wrap{position:relative;flex:1;min-width:0}
+.filter-wrap>.ui-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--txt3);pointer-events:none}
+.filter-wrap select{width:100%;padding-left:34px}
+.set-title{display:flex;align-items:center;gap:9px}
+.set-title>.ui-icon{width:20px;height:20px;color:var(--blue)}
+.sr-label{display:flex;align-items:center;gap:7px}
+.sr-label>.ui-icon{width:15px;height:15px;color:var(--txt3)}
+.chip{display:inline-flex;align-items:center;gap:5px}
+.chip>.ui-icon{width:12px;height:12px}
+.cc-name,.cc-time{display:flex;align-items:center;gap:6px}
+.cc-name>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-name>.ui-icon,.cc-time>.ui-icon{width:14px;height:14px;color:var(--txt3)}
+.cc-image-wrap .img-label{display:flex;align-items:center;gap:6px}
+.cc-image-wrap .img-label>.ui-icon{width:14px;height:14px}
+.empty .es-icon .es-svg{width:27px;height:27px}
+.delete-complaint{width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #b91c1c;border-radius:var(--r);background:linear-gradient(180deg,#ef4444,var(--red));color:#ffffff;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 var(--red-deep),0 6px 12px rgba(153,27,27,.2);transition:transform .12s ease,box-shadow .12s ease,opacity .15s ease}
+.delete-complaint:hover{background:linear-gradient(180deg,#f25c5c,#e03131)}
+.delete-complaint:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 0 var(--red-deep)}
+.delete-complaint:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.delete-complaint .ui-icon{width:15px;height:15px}
+.lightbox-close{position:absolute;top:18px;right:18px;width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35);border-radius:var(--r);background:rgba(0,0,0,.35);color:#ffffff;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.3)}
+.lightbox-close:hover{background:rgba(220,38,38,.8)}
+.lightbox-close .ui-icon{width:20px;height:20px}
+
+/* ---------- Supplied CROREBET logo ---------- */
+.appbar .brand-with-logo{display:flex;align-items:center;gap:7px;overflow:visible}
+.app-logo{display:block;width:118px;height:auto;max-height:36px;object-fit:contain;object-position:left center;flex-shrink:0}
+.brand-admin{font-size:.72rem;font-weight:800;color:var(--blue);white-space:nowrap}
+
+/* ---------- Compact settings + complaint detail ---------- */
+.compact-set{padding:16px 14px;margin-bottom:12px}
+.compact-set .srow{padding:10px 0}
+.detail-nav{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.detail-nav h1{font-size:1.15rem;font-weight:800;letter-spacing:-.2px}
+.detail-back{padding:10px 14px;font-size:.84rem;flex-shrink:0}
+.back-icon{transform:rotate(90deg)}
+.detail-card{padding:14px;margin-bottom:12px}
+.detail-card .cc-grid{border-top:1px solid var(--line-soft)}
+.detail-image{display:block;width:100%;max-width:100%;max-height:360px;object-fit:contain;border-radius:var(--r);border:1px solid var(--line);background:var(--sunken);cursor:zoom-in;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.detail-actions .btn{flex:1;min-width:130px;padding:12px 16px}
+
+/* ---------- PIN lock screen ---------- */
+body.pin-locked{overflow:hidden}
+.pin-lock{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(180deg,#ffffff,#f4f6f9)}
+.pin-lock[hidden]{display:none}
+.pin-card{width:100%;max-width:340px;padding:28px 22px;text-align:center;background:linear-gradient(180deg,#ffffff,#f7f9fb)}
+.pin-icon{width:52px;height:52px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(37,99,235,.35);border-radius:var(--r);background:rgba(37,99,235,.1);color:var(--blue);box-shadow:inset 0 1px 0 #ffffff,0 4px 0 rgba(37,99,235,.16)}
+.pin-icon .ui-icon{width:27px;height:27px}
+.pin-brand{font-size:.78rem;font-weight:850;letter-spacing:.5px;color:var(--txt);margin-bottom:16px}
+.pin-brand span{color:var(--blue)}
+.pin-card h1{font-size:1.35rem;font-weight:850;color:var(--txt)}
+.pin-card p{font-size:.84rem;color:var(--txt2);margin-top:6px}
+.pin-card form{margin-top:20px}
+.pin-input{width:100%;padding:13px 12px;text-align:center;font-family:inherit;font-size:1.45rem;font-weight:800;letter-spacing:.3em;color:var(--txt);background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);outline:none;box-shadow:inset 0 2px 5px rgba(0,0,0,.06)}
+.pin-input:focus{border-color:var(--blue);box-shadow:inset 0 2px 5px rgba(0,0,0,.05),0 0 0 3px rgba(37,99,235,.18)}
+.pin-button{width:100%;margin-top:12px}
+.pin-status{min-height:20px;margin-top:12px;font-size:.8rem;line-height:1.4;color:var(--red)}
+.pin-status.ok{color:var(--green)}
+
+/* ---------- Shared project tabs + project identity ---------- */
+.project-tabs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    padding:10px 14px 0;
+    background:#ffffff;
+    border-bottom:1px solid var(--line);
+}
+.project-tab{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    min-height:39px;
+    padding:9px 10px;
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    background:linear-gradient(180deg,#ffffff,#f1f3f6);
+    color:var(--txt2);
+    font-family:inherit;
+    font-size:.78rem;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:inset 0 1px 0 #ffffff,0 2px 0 #d5dae1;
+}
+.project-tab.active{
+    color:var(--blue-deep);
+    border-color:rgba(37,99,235,.45);
+    background:linear-gradient(180deg,rgba(37,99,235,.12),rgba(37,99,235,.04));
+    box-shadow:inset 0 1px 0 #ffffff,0 2px 0 #b9cef9;
+}
+.project-tab-dot{width:8px;height:8px;border-radius:2px;flex:none}
+.comaplin-dot{background:var(--blue)}
+.startk-dot{background:var(--green)}
+.complaint-project{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 14px 0;
+    min-width:0;
+}
+.complaint-project img{
+    display:block;
+    width:76px;
+    height:25px;
+    object-fit:contain;
+    object-position:left center;
+    flex:none;
+}
+.complaint-project span{
+    color:var(--txt3);
+    font-size:.66rem;
+    font-weight:800;
+    letter-spacing:.35px;
+    text-transform:uppercase;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.detail-card .complaint-project{padding:0 0 12px}
+.pin-confirm{margin-top:10px}
+
+/* Wide Startk Bet artwork keeps its aspect ratio readable. */
+.app-logo.startk-logo{width:180px}
+.complaint-project img.startk-logo{width:140px}
+@media (max-width:359px){
+    .app-logo.startk-logo{width:120px}
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width:359px){
+    .stat .stat-value{font-size:1.5rem}
+    .appbar{padding:12px 11px}
+    .content{padding:15px 11px 104px}
+}
+
+</style>
+</head>
+<body>
+
+<!--
+Lucide icons — https://github.com/lucide-icons/lucide
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<svg class="lucide-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="lucide-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="lucide-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="lucide-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="lucide-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+  <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></symbol>
+<symbol id="lucide-calendar-days" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M8 13h.01" />
+  <path d="M12 13h.01" />
+  <path d="M16 13h.01" />
+  <path d="M8 17h.01" />
+  <path d="M12 17h.01" />
+  <path d="M16 17h.01" /></symbol>
+<symbol id="lucide-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="lucide-sliders-horizontal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" /></symbol>
+<symbol id="lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" /></symbol>
+<symbol id="lucide-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" /></symbol>
+<symbol id="lucide-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z" />
+  <path d="M21 16v2a4 4 0 0 1-4 4h-5" /></symbol>
+<symbol id="lucide-files" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+  <path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" />
+  <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" /></symbol>
+<symbol id="lucide-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+<symbol id="lucide-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></symbol>
+<symbol id="lucide-message-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
+<symbol id="lucide-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+  <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+  <path d="M7 3v4a1 1 0 0 0 1 1h7" /></symbol>
+<symbol id="lucide-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="lucide-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></symbol>
+<symbol id="lucide-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" />
+  <path d="M14 11v6" />
+  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+  <path d="M3 6h18" />
+  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+<symbol id="lucide-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+  <circle cx="12" cy="7" r="4" /></symbol>
+<symbol id="lucide-wallet-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3.75a2 2 0 0 1 1.6.8l.45.6a4 4 0 0 0 6.4 0l.45-.6a2 2 0 0 1 1.6-.8H21" />
+  <path d="M3 7h18" />
+  <rect x="3" y="3" width="18" height="18" rx="2" /></symbol>
+<symbol id="lucide-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></symbol>
+<symbol id="lucide-user-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+<symbol id="lucide-file-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <circle cx="10" cy="12" r="2" />
+  <path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22" /></symbol>
+<symbol id="lucide-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="lucide-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="lucide-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol>
+</svg>
+
+<div class="phone">
+
+    <!-- ================= APP VIEW ================= -->
+    <section class="view" id="viewApp">
+
+        <!-- APP BAR -->
+        <header class="appbar">
+            <div class="brand brand-with-logo">
+                <img class="app-logo" id="appLogo" src="assets/crorebet-logo.png" alt="Comaplin" width="379" height="91">
+                <span class="brand-admin" id="appBrandName">Comaplin Admin</span>
+            </div>
+            <span class="mode-badge local" id="modeBadge">LOCAL</span>
+        </header>
+
+        <nav class="project-tabs" aria-label="Complaint projects">
+            <button class="project-tab active" type="button" data-project-tab="comaplin" aria-pressed="true">
+                <span class="project-tab-dot comaplin-dot"></span><span>Comaplin</span>
+            </button>
+            <button class="project-tab" type="button" data-project-tab="startk" aria-pressed="false">
+                <span class="project-tab-dot startk-dot"></span><span>Startk Bet</span>
+            </button>
+        </nav>
+
+        <main class="content">
+
+            <!-- ---------- HOME ---------- -->
+            <div class="page" id="pageHome">
+
+                <div class="page-head">
+                    <div class="page-title">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-inbox"></use></svg>
+                        <h1 id="homeTitle">Comaplin Complaints</h1>
+                    </div>
+                </div>
+
+                <!-- STATS -->
+                <div class="stats">
+                    <div class="card3d stat accent">
+                        <div class="stat-head">
+                            <div class="stat-label">Total</div>
+                            <span class="stat-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-inbox"></use></svg></span>
+                        </div>
+                        <div class="stat-value" id="statTotal">0</div>
+                    </div>
+                    <div class="card3d stat">
+                        <div class="stat-head">
+                            <div class="stat-label">Today</div>
+                            <span class="stat-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-calendar-days"></use></svg></span>
+                        </div>
+                        <div class="stat-value" id="statToday">0</div>
+                    </div>
+                </div>
+
+                <!-- TOOLBAR -->
+                <div class="card3d toolbar">
+                    <div class="admin-search">
+                        <svg class="s-icon ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-search"></use></svg>
+                        <input type="text" id="searchInput" placeholder="Search complaints...">
+                    </div>
+                    <div class="toolbar-row">
+                        <div class="filter-wrap">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-sliders-horizontal"></use></svg>
+                            <select class="admin-filter" id="typeFilter">
+                                <option value="">All Types</option>
+                                <option value="Deposit">Deposit</option>
+                                <option value="Withdrawal">Withdrawal</option>
+                                <option value="Account Problem">Account</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-ghost" id="refreshBtn"><svg class="btn-icon ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-refresh-cw"></use></svg><span class="btn-label">Refresh</span></button>
+                    </div>
+                </div>
+
+                <!-- LIST -->
+                <div class="list" id="complaintList"></div>
+
+                <!-- EMPTY -->
+                <div class="card3d empty" id="emptyState">
+                    <div class="es-icon">
+                        <svg class="ui-icon es-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-inbox"></use></svg>
+                    </div>
+                    <h3 id="emptyTitle">No complaints yet</h3>
+                    <p id="emptyText">New complaints will appear here.</p>
+                </div>
+
+            </div>
+
+            <!-- ---------- SETTINGS ---------- -->
+            <div class="page" id="pageSettings" hidden>
+
+                <div class="page-head">
+                    <div class="page-title">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-settings"></use></svg>
+                        <h1>Settings</h1>
+                    </div>
+                </div>
+
+                <!-- CONNECTION STATUS -->
+                <div class="card3d set-card compact-set">
+                    <div class="set-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-database"></use></svg><h2>Connection</h2></div>
+                    <div class="srow">
+                        <div class="sr-top">
+                            <div class="sr-txt">
+                                <div class="sr-label">Complaint Storage</div>
+                                <div class="sr-help" id="modeHelp">Checking...</div>
+                            </div>
+                            <div class="status-pill warn" id="modePill">
+                                <span class="pill-dot"></span><span id="modeText">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUPPORT WHATSAPP -->
+                <div class="card3d set-card compact-set">
+                    <div class="set-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-message-circle"></use></svg><h2>Support WhatsApp</h2></div>
+                    <div class="srow">
+                        <div class="sr-label"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-message-circle"></use></svg>WhatsApp Number</div>
+                        <div class="sr-help">User panel button ke liye number</div>
+                        <input type="tel" class="setting-input" id="supportWhatsapp" placeholder="919876543210">
+                    </div>
+                    <div class="srow">
+                        <div class="srow-actions">
+                            <button class="btn btn-primary" id="saveContact" type="button"><svg class="btn-icon ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-save"></use></svg><span class="btn-label">Save</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADMIN APP / PWA -->
+                <div class="card3d set-card">
+                    <div class="set-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-download"></use></svg><h2>Admin App</h2></div>
+                    <p class="sc-sub">Mobile par install karein.</p>
+                    <div class="srow">
+                        <div class="srow-actions">
+                            <button class="btn btn-ghost" id="installAppBtn" type="button"><svg class="btn-icon ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-download"></use></svg><span class="btn-label">Install Admin App</span></button>
+                        </div>
+                    </div>
+                    <div class="sr-help" id="installStatus" style="margin-top:10px;">Browser menu se bhi install kar sakte hain.</div>
+                </div>
+
+                <!-- TELEGRAM NOTIFICATIONS -->
+                <div class="card3d set-card">
+                    <div class="set-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-message-circle"></use></svg><h2>Telegram Notifications</h2></div>
+                    <p class="sc-sub">Comaplin + Startk Bet ki nayi complaints par shared Telegram notification.</p>
+
+                    <div id="telegramFields">
+                        <div class="srow">
+                            <div class="sr-label"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-save"></use></svg>Telegram Bot Token</div>
+                            <div class="sr-help">BotFather se bot token manually enter karein</div>
+                            <input type="password" class="setting-input" id="telegramBotToken" placeholder="123456789:..." autocomplete="off">
+                        </div>
+                        <div class="srow">
+                            <div class="sr-label"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-message-circle"></use></svg>Telegram Chat ID</div>
+                            <div class="sr-help">Admin chat ya channel ka chat ID manually enter karein</div>
+                            <input type="text" class="setting-input" id="telegramChatId" placeholder="-1001234567890" autocomplete="off">
+                        </div>
+                        <div class="srow">
+                            <div class="srow-actions">
+                                <button class="btn btn-primary" id="saveTelegram" type="button"><svg class="btn-icon ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-save"></use></svg><span class="btn-label">Save / Update Telegram Settings</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sr-help" id="telegramStatus" style="margin-top:12px;">Bot token aur chat ID enter karke save/update karein.</div>
+                </div>
+
+                <!-- COMPLAINT DATA -->
+                <div class="card3d set-card compact-set">
+                    <div class="set-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-files"></use></svg><h2>Complaint Data</h2></div>
+                    <p class="sc-sub" id="dataHelp">Comaplin complaints & JSON backup.</p>
+                    <div class="srow">
+                        <div class="sr-top">
+                            <div class="sr-txt">
+                                <div class="sr-label"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-inbox"></use></svg>Stored Complaints</div>
+                                <div class="sr-help" id="storedCount">0 complaints stored</div>
+                            </div>
+                            <button class="btn btn-ghost" id="exportBtn" type="button" style="padding:10px 15px;font-size:.84rem;"><svg class="btn-icon ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-download"></use></svg><span class="btn-label">Export JSON</span></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ---------- COMPLAINT DETAIL ---------- -->
+            <div class="page" id="pageDetail" hidden>
+                <div class="detail-nav">
+                    <button class="btn btn-ghost detail-back" id="detailBackBtn" type="button"><svg class="btn-icon ui-icon back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#lucide-chevron-down"></use></svg><span class="btn-label">Back</span></button>
+                    <h1>Complaint Details</h1>
+                </div>
+                <div id="detailContent"></div>
+            </div>
+        </main>
+
+        <!-- BOTTOM TABS -->
+        <nav class="tabbar" id="tabbar">
+            <button class="tab active" id="tabHome" type="button">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-house"></use></svg>
+                Home
+            </button>
+            <button class="tab" id="tabSettings" type="button">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-settings"></use></svg>
+                Settings
+            </button>
+        </nav>
+
+    </section>
+</div>
+
+<!-- ADMIN PIN LOCK -->
+<div class="pin-lock" id="pinLock" hidden>
+    <div class="pin-card card3d">
+        <div class="pin-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#lucide-shield-check"></use></svg></div>
+        <div class="pin-brand" id="pinBrand">Comaplin <span>Admin</span></div>
+        <h1 id="pinTitle">Admin Lock</h1>
+        <p id="pinDescription">Enter your 6-digit PIN</p>
+        <form id="pinForm">
+            <input type="password" class="pin-input" id="pinInput" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" aria-label="6-digit PIN" placeholder="6-digit PIN">
+            <input type="password" class="pin-input pin-confirm" id="pinConfirmInput" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="new-password" aria-label="Confirm 6-digit PIN" placeholder="Confirm 6-digit PIN" hidden>
+            <button class="btn btn-primary pin-button" id="pinUnlockBtn" type="submit"><span id="pinSubmitLabel">Unlock</span></button>
+        </form>
+        <div class="pin-status" id="pinStatus" role="status"></div>
+    </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+    <img src="" alt="Complaint screenshot" id="lightboxImg">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-x"></use></svg></button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Copied</div>
+
+<script src="pin-config.js"></script>
+
+<!-- Firebase SDK (v8 compat) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<script>
+/* ==========================================================
+   FIREBASE CONFIG — Admin Panel
+   ----------------------------------------------------------
+   Firebase Console → Project Settings → Your apps → Web app
+   → "SDK setup and configuration" → Config
+
+   Same Firebase project as the old user panel: aabis-boy.
+   ========================================================== */
+window.FIREBASE_CONFIG = {
+    apiKey: "AIzaSyAy9cKz41GI7fEBnDSe0j-F3o3NpgNQH_M",
+    authDomain: "aabis-boy.firebaseapp.com",
+    projectId: "aabis-boy",
+    storageBucket: "aabis-boy.firebasestorage.app",
+    messagingSenderId: "205084658627",
+    appId: "1:205084658627:web:0b768ec19f6deb57574b76"
+};
+</script>
+
+<script>
+/* ==========================================================
+   FIREBASE INIT — SDK load + config check + init
+   ----------------------------------------------------------
+   Sets: window.crbFirebase = { enabled, db, reason }
+   ========================================================== */
+(function () {
+    var cfg = window.FIREBASE_CONFIG || {};
+
+    var filled =
+        cfg.apiKey && cfg.apiKey.length > 15 &&
+        cfg.projectId && cfg.projectId.length > 0 &&
+        cfg.appId && cfg.appId.length > 5 &&
+        cfg.apiKey.indexOf('PASTE') === -1;
+
+    if (typeof firebase === 'undefined' || !firebase.initializeApp) {
+        window.crbFirebase = { enabled: false, reason: 'sdk' };
+        return;
+    }
+
+    if (!filled) {
+        window.crbFirebase = { enabled: false, reason: 'config' };
+        return;
+    }
+
+    try {
+        if (!firebase.apps || !firebase.apps.length) {
+            firebase.initializeApp(cfg);
+        }
+
+        var db = firebase.firestore();
+
+        window.crbFirebase = {
+            enabled: true,
+            db: db,
+            reason: 'ok'
+        };
+    } catch (e) {
+        window.crbFirebase = { enabled: false, reason: 'init', error: e.message };
+    }
+})();
+</script>
+
+<script>
+/* ==========================================================
+   DATA LAYER — Firestore with project-scoped local fallback
+   ========================================================== */
+(function () {
+
+    var PROJECTS = {
+        comaplin: {
+            key: 'comaplin',
+            name: 'Comaplin',
+            collection: 'complaints',
+            localKey: 'crorebet_complaints_v1',
+            logo: 'assets/crorebet-logo.png'
+        },
+        startk: {
+            key: 'startk',
+            name: 'Startk Bet',
+            collection: 'startk_complaints',
+            localKey: 'startk_bet_complaints_v1',
+            logo: 'assets/startk-bet-logo.png'
+        }
+    };
+    var PROJECT_KEY_STORAGE = 'crb_admin_project_v1';
+
+    function fb() {
+        return (window.crbFirebase && window.crbFirebase.enabled) ? window.crbFirebase : null;
+    }
+
+    function projectFor(key) {
+        return PROJECTS[key] || PROJECTS.comaplin;
+    }
+
+    function currentKey() {
+        var key = window.crbAdminProjectKey;
+        if (!PROJECTS[key]) {
+            try { key = localStorage.getItem(PROJECT_KEY_STORAGE); } catch (e) { key = ''; }
+        }
+        return PROJECTS[key] ? key : 'comaplin';
+    }
+
+    function resolveKey(key) {
+        return PROJECTS[key] ? key : currentKey();
+    }
+
+    window.crbProjects = PROJECTS;
+    window.crbProjectFor = projectFor;
+    window.crbCurrentProjectKey = currentKey;
+    window.crbMode = function () { return fb() ? 'firestore' : 'local'; };
+    window.crbModeReason = function () {
+        return (window.crbFirebase && window.crbFirebase.reason) || 'none';
+    };
+
+    function args(key, cb) {
+        if (typeof key === 'function') {
+            cb = key;
+            key = currentKey();
+        }
+        return { key: resolveKey(key), cb: cb };
+    }
+
+    /* ---------- LOCAL STORAGE (one isolated list per project) ---------- */
+    function lsGet(key) {
+        var project = projectFor(key);
+        try { return JSON.parse(localStorage.getItem(project.localKey)) || []; }
+        catch (e) { return []; }
+    }
+
+    function lsSave(key, list) {
+        var project = projectFor(key);
+        try {
+            localStorage.setItem(project.localKey, JSON.stringify(list));
+            return true;
+        } catch (e) {
+            alert('Storage is full. Please clear old complaints.');
+            return false;
+        }
+    }
+
+    function collectionFor(key) {
+        return fb().db.collection(projectFor(key).collection);
+    }
+
+    /* ---------- ADD (kept for compatibility; forms use Firestore directly) ---------- */
+    window.crbAddComplaint = function (complaint, cb, key) {
+        key = resolveKey(key);
+        var project = projectFor(key);
+        complaint.createdAt = complaint.createdAt || new Date().toISOString();
+        complaint.status = complaint.status || 'new';
+        complaint.projectKey = project.key;
+        complaint.project = project.key;
+        complaint.projectName = project.name;
+
+        if (fb()) {
+            var payload = Object.assign({}, complaint);
+            delete payload.id;
+            payload.createdAtServer = firebase.firestore.FieldValue.serverTimestamp();
+            collectionFor(key).add(payload)
+                .then(function (ref) {
+                    if (cb) cb({ ok: true, mode: 'firestore', id: ref.id });
+                })
+                .catch(function (err) {
+                    console.error('Firestore add failed:', err);
+                    var list = lsGet(key);
+                    list.unshift(complaint);
+                    lsSave(key, list);
+                    if (cb) cb({ ok: true, mode: 'local-fallback', error: err.message });
+                });
+            return;
+        }
+
+        var list = lsGet(key);
+        list.unshift(complaint);
+        var ok = lsSave(key, list);
+        if (cb) cb({ ok: ok, mode: 'local' });
+    };
+
+    /* ---------- NORMALIZE OLD + NEW COMPLAINT FORMATS ---------- */
+    function dateValue(value) {
+        if (!value) return '';
+        try {
+            if (value.toDate) return value.toDate().toISOString();
+            if (typeof value.seconds === 'number') return new Date(value.seconds * 1000).toISOString();
+            var parsed = new Date(value);
+            if (!isNaN(parsed)) return parsed.toISOString();
+        } catch (e) { /* use the fallback below */ }
+        return '';
+    }
+
+    function imageValue(value) {
+        if (!value) return '';
+        var v = String(value);
+        if (v.indexOf('data:image') === 0 || v.indexOf('http://') === 0 || v.indexOf('https://') === 0 || v.indexOf('blob:') === 0) return v;
+        return 'data:image/jpeg;base64,' + v;
+    }
+
+    function normalizeComplaint(d, id, key) {
+        d = d || {};
+        var project = projectFor(key);
+        var rawType = String(d.type || d.problemType || '').toLowerCase();
+        var type = 'Account Problem';
+        if (rawType.indexOf('deposit') !== -1) type = 'Deposit';
+        else if (rawType.indexOf('withdrawal') !== -1) type = 'Withdrawal';
+
+        var result = Object.assign({}, d);
+        result.id = id || d.id || '';
+        result.ref = d.ref || d.complaintId || id || d.code || d.uid || '—';
+        result.userName = d.userName || d.name || '';
+        result.type = type;
+        result.code = d.code || d.uid || '';
+        result.problem = d.problem || d.problemStatus || d.problemType || '';
+        result.description = d.description || '';
+        result.imageThumb = imageValue(d.imageThumb || d.image);
+        result.imageName = d.imageName || (d.image ? 'Uploaded screenshot' : '');
+        result.createdAt = dateValue(d.timestamp) || dateValue(d.createdAtServer) || dateValue(d.createdAt) || new Date().toISOString();
+        result.status = d.status || d.problemStatus || 'new';
+        // Collection membership is authoritative; never trust a record's project label.
+        result.projectKey = project.key;
+        result.project = project.key;
+        result.projectName = project.name;
+        result.projectLogo = project.logo;
+        delete result.createdAtServer;
+        return result;
+    }
+
+    function snapItems(snap, key) {
+        var items = [];
+        snap.forEach(function (doc) {
+            items.push(normalizeComplaint(doc.data(), doc.id, key));
+        });
+        items.sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+        return items;
+    }
+
+    function localId(d, i) {
+        d = d || {};
+        return d.id || d.localId || ('local-' + (d.ref || d.createdAt || d.timestamp || i));
+    }
+
+    function localComplaints(key) {
+        return lsGet(key).map(function (d, i) {
+            return normalizeComplaint(d, localId(d, i), key);
+        });
+    }
+
+    /* ---------- GET ---------- */
+    window.crbGetComplaints = function (key, cb) {
+        var a = args(key, cb);
+        key = a.key; cb = a.cb;
+        if (fb()) {
+            collectionFor(key).get()
+                .then(function (snap) {
+                    if (cb) cb(snapItems(snap, key), 'firestore');
+                })
+                .catch(function (err) {
+                    console.error('Firestore read failed:', err);
+                    if (cb) cb(localComplaints(key), 'local-fallback', err.message);
+                });
+            return;
+        }
+        if (cb) cb(localComplaints(key), 'local');
+    };
+
+    /* ---------- REAL-TIME LIST ---------- */
+    window.crbWatchComplaints = function (key, cb) {
+        var a = args(key, cb);
+        key = a.key; cb = a.cb;
+        if (fb()) {
+            return collectionFor(key).onSnapshot(function (snap) {
+                if (cb) cb(snapItems(snap, key), 'firestore');
+            }, function (err) {
+                console.error('Firestore subscription failed:', err);
+                if (cb) cb(localComplaints(key), 'local-fallback', err.message);
+            });
+        }
+        if (cb) cb(localComplaints(key), 'local');
+        return function () {};
+    };
+
+    /* ---------- STATS ---------- */
+    window.crbGetStats = function (key, cb) {
+        var a = args(key, cb);
+        window.crbGetComplaints(a.key, function (list, mode) {
+            var todayCount = list.filter(function (c) {
+                return window.crbIsToday(c.createdAt);
+            }).length;
+            if (a.cb) a.cb({ total: list.length, today: todayCount }, mode);
+        });
+    };
+
+    /* ---------- CLEAR (project scoped) ---------- */
+    window.crbClearComplaints = function (key, cb) {
+        var a = args(key, cb);
+        key = a.key; cb = a.cb;
+        if (fb()) {
+            collectionFor(key).get().then(function (snap) {
+                var batch = fb().db.batch();
+                snap.forEach(function (doc) { batch.delete(doc.ref); });
+                return batch.commit();
+            }).then(function () {
+                if (cb) cb({ ok: true, mode: 'firestore' });
+            }).catch(function (err) {
+                if (cb) cb({ ok: false, error: err.message });
+            });
+            return;
+        }
+        try { localStorage.removeItem(projectFor(key).localKey); } catch (e) { /* ignore */ }
+        if (cb) cb({ ok: true, mode: 'local' });
+    };
+
+    /* ---------- DELETE ONE COMPLAINT (project scoped) ---------- */
+    window.crbDeleteComplaint = function (id, cb, key) {
+        key = resolveKey(key);
+        if (!id) {
+            if (cb) cb({ ok: false, error: 'Complaint ID is missing' });
+            return;
+        }
+
+        if (fb()) {
+            collectionFor(key).doc(id).delete()
+                .then(function () {
+                    if (cb) cb({ ok: true, mode: 'firestore', id: id });
+                })
+                .catch(function (err) {
+                    console.error('Firestore delete failed:', err);
+                    if (cb) cb({ ok: false, error: err.message });
+                });
+            return;
+        }
+
+        var list = lsGet(key);
+        var found = false;
+        var remaining = list.filter(function (d, i) {
+            if (localId(d, i) === id) {
+                found = true;
+                return false;
+            }
+            return true;
+        });
+        if (!found) {
+            if (cb) cb({ ok: false, error: 'Complaint not found in local storage' });
+            return;
+        }
+        var ok = lsSave(key, remaining);
+        if (cb) cb({ ok: ok, mode: 'local', id: id });
+    };
+
+    /* ---------- HELPERS ---------- */
+    window.crbImageThumb = function (file, cb) {
+        if (!file) return cb(null);
+        try {
+            var img = new Image();
+            var url = URL.createObjectURL(file);
+            img.onload = function () {
+                var max = 480;
+                var w = img.width, h = img.height;
+                if (w > max || h > max) {
+                    var ratio = Math.min(max / w, max / h);
+                    w = Math.round(w * ratio);
+                    h = Math.round(h * ratio);
+                }
+                var canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                var data = null;
+                try { data = canvas.toDataURL('image/jpeg', 0.72); } catch (e) { data = null; }
+                URL.revokeObjectURL(url);
+                cb(data);
+            };
+            img.onerror = function () { URL.revokeObjectURL(url); cb(null); };
+            img.src = url;
+        } catch (e) { cb(null); }
+    };
+
+    window.crbFormatDate = function (iso) {
+        var d = new Date(iso);
+        if (isNaN(d)) return '—';
+        var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        var h = d.getHours();
+        var ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        var m = String(d.getMinutes()).padStart(2, '0');
+        return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear() + ', ' + h + ':' + m + ' ' + ampm;
+    };
+
+    window.crbIsToday = function (iso) {
+        var d = new Date(iso);
+        var n = new Date();
+        return d.getFullYear() === n.getFullYear() &&
+               d.getMonth() === n.getMonth() &&
+               d.getDate() === n.getDate();
+    };
+
+    window.crbEscape = function (s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    };
+})();
+</script>
+
+
+<script>
+/* ==========================================================
+   ADMIN APP — shared mobile UI with Comaplin + Startk Bet tabs
+   ========================================================== */
+(function () {
+    var $ = function (id) { return document.getElementById(id); };
+
+    /* ---------- view refs ---------- */
+    var viewApp = $('viewApp');
+    var pageHome = $('pageHome'), pageSettings = $('pageSettings'), pageDetail = $('pageDetail');
+    var tabHome = $('tabHome'), tabSettings = $('tabSettings'), tabbar = $('tabbar');
+    var modeBadge = $('modeBadge');
+    var detailContent = $('detailContent'), detailBackBtn = $('detailBackBtn');
+    var appLogo = $('appLogo'), appBrandName = $('appBrandName'), homeTitle = $('homeTitle');
+    var projectTabs = Array.prototype.slice.call(document.querySelectorAll('[data-project-tab]'));
+
+    /* ---------- home refs ---------- */
+    var listEl = $('complaintList'), emptyEl = $('emptyState'),
+        emptyTitle = $('emptyTitle'), emptyText = $('emptyText');
+    var searchInput = $('searchInput'), typeFilter = $('typeFilter');
+    var statTotal = $('statTotal'), statToday = $('statToday');
+    var lightbox = $('lightbox'), lightboxImg = $('lightboxImg');
+    var toast = $('toast');
+
+    /* ---------- settings refs ---------- */
+    var supportWhatsapp = $('supportWhatsapp');
+    var saveContact = $('saveContact'), storedCount = $('storedCount');
+    var telegramFields = $('telegramFields'), telegramBotToken = $('telegramBotToken'),
+        telegramChatId = $('telegramChatId'), saveTelegram = $('saveTelegram'),
+        telegramStatus = $('telegramStatus');
+    var installAppBtn = $('installAppBtn'), installStatus = $('installStatus');
+    var deferredInstallPrompt = null;
+    var telegramFunctionUrl = 'https://us-central1-' +
+        (window.FIREBASE_CONFIG.projectId || 'aabis-boy') + '.cloudfunctions.net/telegramSettings';
+    var exportBtn = $('exportBtn');
+    var modePill = $('modePill'), modeText = $('modeText'), modeHelp = $('modeHelp');
+    var dataHelp = $('dataHelp');
+
+    var PROJECT_STORAGE_KEY = 'crb_admin_project_v1';
+    var PIN_STORAGE_KEY = 'crorebet_admin_pin_fingerprint_v1';
+    var PIN_UNLOCK_KEY = 'crorebet_admin_pin_unlocked_v1';
+    var all = [];
+    var appStarted = false;
+    var currentDetailId = null;
+    var currentProjectKey = window.crbCurrentProjectKey ? crbCurrentProjectKey() : 'comaplin';
+    var currentUnsubscribe = null;
+    var loadSequence = 0;
+    var pinLock = $('pinLock'), pinForm = $('pinForm'), pinInput = $('pinInput'),
+        pinConfirmInput = $('pinConfirmInput'), pinUnlockBtn = $('pinUnlockBtn'),
+        pinStatus = $('pinStatus'), pinTitle = $('pinTitle'),
+        pinDescription = $('pinDescription'), pinSubmitLabel = $('pinSubmitLabel'),
+        pinBrand = $('pinBrand');
+    var pinMode = 'unlock';
+    var runtimePin = '';
+    var lastConfigRaw = '';
+
+    var esc = window.crbEscape;
+
+    /* ==========================================================
+       PROJECT + VIEW HELPERS
+       ========================================================== */
+    function projectKey(key) {
+        return window.crbProjects && window.crbProjects[key] ? key : 'comaplin';
+    }
+
+    function projectFor(key) {
+        return window.crbProjectFor ? crbProjectFor(key || currentProjectKey) : { key: 'comaplin', name: 'Comaplin', collection: 'complaints', logo: 'assets/crorebet-logo.png' };
+    }
+
+    function settingsKey(key) {
+        return key === 'startk' ? 'startk_bet_admin_settings_v1' : 'crorebet_admin_settings_v1';
+    }
+
+    function whatsappDocument(key) {
+        return key === 'startk' ? 'startk_whatsapp' : 'whatsapp';
+    }
+
+    function showApp() {
+        viewApp.hidden = false;
+        window.scrollTo(0, 0);
+        if (!appStarted) {
+            appStarted = true;
+            startApp();
+        }
+    }
+
+    function goPage(which) {
+        which = which || 'home';
+        var home = which === 'home';
+        var settings = which === 'settings';
+        var detail = which === 'detail';
+        pageHome.hidden = !home;
+        pageSettings.hidden = !settings;
+        pageDetail.hidden = !detail;
+        tabHome.classList.toggle('active', home);
+        tabSettings.classList.toggle('active', settings);
+        tabbar.hidden = detail;
+        window.scrollTo(0, 0);
+    }
+
+    tabHome.addEventListener('click', function () { goPage('home'); });
+    tabSettings.addEventListener('click', function () { goPage('settings'); });
+    detailBackBtn.addEventListener('click', function () {
+        currentDetailId = null;
+        goPage('home');
+    });
+
+    projectTabs.forEach(function (button) {
+        button.addEventListener('click', function () {
+            selectProject(button.getAttribute('data-project-tab'));
+        });
+    });
+
+    function updateProjectUI() {
+        var project = projectFor(currentProjectKey);
+        appLogo.src = project.logo;
+        appLogo.alt = project.name + ' logo';
+        appLogo.classList.toggle('startk-logo', project.key === 'startk');
+        appBrandName.textContent = project.name + ' Admin';
+        homeTitle.textContent = project.name + ' Complaints';
+        dataHelp.textContent = project.name + ' complaints & JSON backup.';
+        pinBrand.innerHTML = esc(project.name) + ' <span>Admin</span>';
+        document.title = 'Admin — ' + project.name;
+        projectTabs.forEach(function (button) {
+            var active = button.getAttribute('data-project-tab') === currentProjectKey;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+    }
+
+    function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function () { toast.classList.remove('show'); }, 1700);
+    }
+
+    function setButtonLabel(button, text) {
+        var label = button.querySelector ? button.querySelector('.btn-label') : null;
+        if (label) label.textContent = text;
+        else button.textContent = text;
+    }
+
+    function updateBadge() {
+        var mode = window.crbMode ? crbMode() : 'local';
+        modeBadge.textContent = mode === 'firestore' ? 'Firestore' : 'Local Storage';
+        modeBadge.className = 'mode-badge ' + (mode === 'firestore' ? 'firestore' : 'local');
+    }
+
+    /* ==========================================================
+       PROJECT SWITCHING + LOADING
+       ========================================================== */
+    function selectProject(key) {
+        key = projectKey(key);
+        if (currentUnsubscribe) {
+            currentUnsubscribe();
+            currentUnsubscribe = null;
+        }
+        currentProjectKey = key;
+        window.crbAdminProjectKey = key;
+        try { localStorage.setItem(PROJECT_STORAGE_KEY, key); } catch (e) { /* local preference only */ }
+        all = [];
+        currentDetailId = null;
+        searchInput.value = '';
+        typeFilter.value = '';
+        loadSequence += 1;
+        updateProjectUI();
+        goPage('home');
+        renderMode();
+        loadSettings();
+        refreshCount();
+        watchProject();
+    }
+
+    function watchProject() {
+        var requestedKey = currentProjectKey;
+        if (!window.crbWatchComplaints) {
+            load(false);
+            return;
+        }
+        currentUnsubscribe = crbWatchComplaints(requestedKey, function (items, mode, err) {
+            if (requestedKey !== currentProjectKey) return;
+            all = items;
+            render();
+            if (err) showToast('Could not reach Firestore — showing local data');
+        });
+    }
+
+    /* ==========================================================
+       HOME — complaints list
+       ========================================================== */
+    function typeClass(type) {
+        if (type === 'Deposit') return 'deposit';
+        if (type === 'Withdrawal') return 'withdrawal';
+        return 'email';
+    }
+
+    function typeIcon(type) {
+        if (type === 'Deposit') return 'wallet-cards';
+        if (type === 'Withdrawal') return 'arrow-up-right';
+        return 'user-round';
+    }
+
+    function copyText(text, btn) {
+        if (!text) return;
+        var done = function () {
+            btn.classList.add('copied');
+            showToast('Copied: ' + text);
+            setTimeout(function () { btn.classList.remove('copied'); }, 1400);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else {
+            fallback();
+        }
+        function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); }
+            catch (e) { alert('Copy failed'); }
+            document.body.removeChild(ta);
+        }
+    }
+
+    var DELETE_ICON = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#lucide-trash"></use></svg>';
+    var COPY_ICON = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#lucide-copy"></use></svg>';
+
+    function field(label, value, copyable) {
+        var has = value != null && String(value).trim() !== '';
+        var html = '<div class="cc-field">';
+        html += '<div class="f-label">' + esc(label) + '</div>';
+        html += '<div class="f-value' + (has ? '' : ' empty') + '">';
+        html += '<span>' + (has ? esc(value) : '&mdash;') + '</span>';
+        if (has && copyable) {
+            html += '<button class="copy-btn" data-copy="' + esc(value) + '" aria-label="Copy ' + esc(label) + '">' + COPY_ICON + '</button>';
+        }
+        html += '</div></div>';
+        return html;
+    }
+
+    function projectBadge(complaint) {
+        var project = projectFor(complaint.projectKey || currentProjectKey);
+        var logoClass = project.key === 'startk' ? 'startk-logo' : '';
+        return '<div class="complaint-project"><img class="' + logoClass + '" src="' + esc(project.logo) + '" alt="' + esc(project.name) + ' logo"><span>' + esc(project.name) + '</span></div>';
+    }
+
+    function render() {
+        var q = searchInput.value.trim().toLowerCase();
+        var tf = typeFilter.value;
+        var items = all.filter(function (c) {
+            if (tf && c.type !== tf) return false;
+            if (!q) return true;
+            var hay = [c.ref, c.userName, c.name, c.email, c.mobile, c.code, c.uid, c.amount, c.problem, c.problemStatus, c.problemType, c.description, c.type, c.projectName]
+                .join(' ').toLowerCase();
+            return hay.indexOf(q) !== -1;
+        });
+
+        statTotal.textContent = all.length;
+        statToday.textContent = all.filter(function (c) { return crbIsToday(c.createdAt); }).length;
+
+        if (!items.length) {
+            listEl.innerHTML = '';
+            emptyEl.classList.add('show');
+            if (all.length && (q || tf)) {
+                emptyTitle.textContent = 'No matching complaints';
+                emptyText.textContent = 'Try a different search term or clear the filter.';
+            } else {
+                emptyTitle.textContent = 'No complaints yet';
+                emptyText.textContent = 'New ' + projectFor(currentProjectKey).name + ' complaints will appear here.';
+            }
+            return;
+        }
+
+        emptyEl.classList.remove('show');
+        var html = '';
+        items.forEach(function (c) {
+            var isAccount = c.type === 'Account Problem';
+            var problemLabel = isAccount ? 'Account Problem' : (c.type === 'Deposit' ? 'Deposit Problem' : 'Withdrawal Problem');
+            var amountLabel = isAccount ? 'Account Details' : (c.type === 'Deposit' ? 'Deposit Amount' : 'Withdrawal Amount');
+            var amountValue = isAccount ? (c.description || '') : (c.amount || '');
+
+            html += '<div class="card3d complaint">';
+            html += projectBadge(c);
+            html += '<div class="cc-head" role="button" tabindex="0" data-open-id="' + esc(c.id || c.ref) + '">';
+            html += '<span class="chip ' + typeClass(c.type) + '"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#lucide-' + typeIcon(c.type) + '"></use></svg>' + esc(c.type) + '</span>';
+            html += '<span class="cc-ref">' + esc(c.ref) + '</span>';
+            html += '<svg class="cc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#lucide-chevron-down"></use></svg>';
+            if (c.id) {
+                html += '<button type="button" class="delete-complaint" data-delete-id="' + esc(c.id) + '" aria-label="Delete complaint ' + esc(c.ref) + '" title="Delete complaint">' + DELETE_ICON + '</button>';
+            }
+            html += '<div class="cc-meta">';
+            html += '<span class="cc-name"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#lucide-user"></use></svg><span>' + esc(c.userName || '—') + '</span></span>';
+            html += '<span class="cc-time"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#lucide-clock"></use></svg>' + esc(crbFormatDate(c.createdAt)) + '</span>';
+            html += '</div></div>';
+            html += '<div class="cc-body"><div class="cc-grid">';
+            html += field('Reference ID', c.ref, false);
+            html += field('User Name', c.userName, false);
+            html += field('Mobile Number', c.mobile, true);
+            html += field('Email ID', c.email, true);
+            html += field('UID / Code', c.code, true);
+            html += field(amountLabel, amountValue, false);
+            html += field(problemLabel, c.problem, false);
+            html += field('Submitted On', crbFormatDate(c.createdAt), false);
+            html += '</div>';
+            html += '<div class="cc-image-wrap">';
+            html += '<div class="img-label"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#lucide-file-image"></use></svg>Uploaded Screenshot</div>';
+            if (c.imageThumb) {
+                html += '<img src="' + esc(c.imageThumb) + '" alt="Complaint screenshot" class="lb-trigger">';
+            } else {
+                html += '<div class="no-image">No image uploaded' + (c.imageName ? ' (' + esc(c.imageName) + ')' : '') + '</div>';
+            }
+            html += '</div></div></div>';
+        });
+        listEl.innerHTML = html;
+    }
+
+    function detailLabel(key) {
+        var text = String(key).replace(/([A-Z])/g, ' $1').replace(/[_-]/g, ' ');
+        return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+
+    function detailValue(value) {
+        if (value && typeof value.toDate === 'function') {
+            try { return crbFormatDate(value.toDate().toISOString()); } catch (e) { /* fallback */ }
+        }
+        if (typeof value === 'object') {
+            try { return JSON.stringify(value); } catch (e) { return String(value); }
+        }
+        return value;
+    }
+
+    function detailFields(c) {
+        var isAccount = c.type === 'Account Problem';
+        var type = c.problemType || (isAccount ? 'Account Problem' : c.type + ' Problem');
+        var status = c.problemStatus || c.status || c.problem || '';
+        var amountLabel = isAccount ? 'Account Details' : (c.type === 'Deposit' ? 'Deposit Amount' : 'Withdrawal Amount');
+        var project = projectFor(c.projectKey || currentProjectKey);
+        var fields = [
+            { label: 'Project', value: project.name },
+            { label: 'Reference ID', value: c.ref },
+            { label: 'User Name', value: c.userName },
+            { label: 'Mobile Number', value: c.mobile, copy: true },
+            { label: 'Email ID', value: c.email, copy: true },
+            { label: 'UID / Code', value: c.code, copy: true },
+            { label: 'Complaint Type', value: type },
+            { label: 'Status', value: status },
+            { label: amountLabel, value: isAccount ? c.description : c.amount },
+            { label: 'Submitted On', value: crbFormatDate(c.createdAt) }
+        ];
+        if (c.description && !isAccount) fields.push({ label: 'Description', value: c.description });
+        if (c.imageName) fields.push({ label: 'Image Name', value: c.imageName });
+        if (c.id) fields.push({ label: 'Record ID', value: c.id });
+
+        var covered = {
+            ref: true, userName: true, name: true, mobile: true, email: true,
+            code: true, uid: true, problemType: true, type: true,
+            problemStatus: true, status: true, problem: true, amount: true,
+            description: true, createdAt: true, timestamp: true, imageName: true,
+            id: true, image: true, imageThumb: true, createdAtServer: true,
+            project: true, projectKey: true, projectName: true, projectLogo: true
+        };
+        Object.keys(c).forEach(function (key) {
+            var value = c[key];
+            if (covered[key] || value === undefined || value === null || value === '') return;
+            fields.push({ label: detailLabel(key), value: detailValue(value) });
+        });
+        return fields;
+    }
+
+    function renderDetail(c) {
+        var html = '<div class="card3d detail-card">';
+        html += projectBadge(c);
+        html += '<div class="cc-grid">';
+        detailFields(c).forEach(function (item) {
+            html += field(item.label, item.value, item.copy === true);
+        });
+        html += '</div><div class="cc-image-wrap">';
+        html += '<div class="img-label"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#lucide-file-image"></use></svg>Screenshot</div>';
+        if (c.imageThumb) {
+            html += '<img src="' + esc(c.imageThumb) + '" alt="Complaint screenshot" class="lb-trigger detail-image">';
+        } else {
+            html += '<div class="no-image">No screenshot</div>';
+        }
+        html += '</div>';
+        if (c.id) {
+            html += '<div class="detail-actions"><button type="button" class="btn btn-danger" data-detail-delete-id="' + esc(c.id) + '">' + DELETE_ICON + '<span class="btn-label">Delete</span></button></div>';
+        }
+        html += '</div>';
+        detailContent.innerHTML = html;
+    }
+
+    function openDetail(c) {
+        if (!c) return;
+        currentDetailId = c.id || c.ref;
+        renderDetail(c);
+        goPage('detail');
+    }
+
+    function deleteComplaint(complaint, button) {
+        if (!complaint || !complaint.id || !button) return;
+        // Exactly one confirmation; the data layer never asks again.
+        if (!confirm('Delete complaint ' + (complaint.ref || '') + '? This cannot be undone.')) return;
+        var requestedKey = complaint.projectKey || currentProjectKey;
+        button.disabled = true;
+        crbDeleteComplaint(complaint.id, function (res) {
+            button.disabled = false;
+            if (res.ok) {
+                showToast('Complaint deleted');
+                currentDetailId = null;
+                if (requestedKey === currentProjectKey) {
+                    goPage('home');
+                    load(false);
+                    refreshCount();
+                }
+            } else {
+                console.error('Could not delete complaint:', res.error);
+                showToast('Could not delete complaint — try again');
+            }
+        }, requestedKey);
+    }
+
+    listEl.addEventListener('click', function (e) {
+        var deleteBtn = e.target.closest('.delete-complaint');
+        if (deleteBtn) {
+            e.preventDefault(); e.stopPropagation();
+            var deleteId = deleteBtn.getAttribute('data-delete-id');
+            var complaint = all.filter(function (c) { return c.id === deleteId; })[0];
+            deleteComplaint(complaint, deleteBtn);
+            return;
+        }
+        var cb2 = e.target.closest('.copy-btn');
+        if (cb2) {
+            e.stopPropagation();
+            copyText(cb2.getAttribute('data-copy'), cb2);
+            return;
+        }
+        var img = e.target.closest('.lb-trigger');
+        if (img) {
+            lightboxImg.src = img.src;
+            lightbox.classList.add('show');
+            return;
+        }
+        var head = e.target.closest('.cc-head');
+        if (head) {
+            var openId = head.getAttribute('data-open-id');
+            var selected = all.filter(function (c) { return (c.id || c.ref) === openId; })[0];
+            if (selected) openDetail(selected);
+        }
+    });
+
+    detailContent.addEventListener('click', function (e) {
+        var deleteBtn = e.target.closest('[data-detail-delete-id]');
+        if (deleteBtn) {
+            e.preventDefault(); e.stopPropagation();
+            var id = deleteBtn.getAttribute('data-detail-delete-id');
+            var complaint = all.filter(function (c) { return c.id === id; })[0];
+            deleteComplaint(complaint, deleteBtn);
+            return;
+        }
+        var copyBtn = e.target.closest('.copy-btn');
+        if (copyBtn) {
+            e.stopPropagation();
+            copyText(copyBtn.getAttribute('data-copy'), copyBtn);
+            return;
+        }
+        var image = e.target.closest('.lb-trigger');
+        if (image) {
+            lightboxImg.src = image.src;
+            lightbox.classList.add('show');
+        }
+    });
+
+    listEl.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var head = e.target.closest('.cc-head');
+        if (!head) return;
+        e.preventDefault();
+        var openId = head.getAttribute('data-open-id');
+        var selected = all.filter(function (c) { return (c.id || c.ref) === openId; })[0];
+        if (selected) openDetail(selected);
+    });
+
+    lightbox.addEventListener('click', function () {
+        lightbox.classList.remove('show');
+        lightboxImg.src = '';
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            lightbox.classList.remove('show');
+            lightboxImg.src = '';
+        }
+    });
+    searchInput.addEventListener('input', render);
+    typeFilter.addEventListener('change', render);
+    $('refreshBtn').addEventListener('click', function () { load(true); });
+
+    function load(showSpinner) {
+        var requestedKey = currentProjectKey;
+        var sequence = ++loadSequence;
+        emptyEl.classList.remove('show');
+        listEl.innerHTML = '<div class="loading-row"><div class="lr-spin"></div>Loading complaints...</div>';
+        crbGetComplaints(requestedKey, function (items, mode, err) {
+            if (requestedKey !== currentProjectKey || sequence !== loadSequence) return;
+            all = items;
+            render();
+            if (err) showToast('Could not reach Firestore — showing local data');
+            else if (showSpinner) showToast('Refreshed');
+        });
+    }
+
+    /* ==========================================================
+       SETTINGS
+       ========================================================== */
+    function firebaseDb() {
+        return (window.crbFirebase && window.crbFirebase.enabled) ? window.crbFirebase.db : null;
+    }
+
+    function telegramRequest(action, extra) {
+        var body = Object.assign({ action: action }, extra || {});
+        return fetch(telegramFunctionUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        }).then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (data) {
+                if (!response.ok || !data.ok) throw new Error(data.error || 'Request failed');
+                return data;
+            });
+        });
+    }
+
+    saveTelegram.addEventListener('click', function () {
+        var botToken = telegramBotToken.value.trim();
+        var chatId = telegramChatId.value.trim();
+        if (!botToken || !chatId) {
+            telegramStatus.textContent = 'Bot token aur chat ID dono enter karein.';
+            return;
+        }
+        saveTelegram.disabled = true;
+        telegramStatus.textContent = 'Telegram settings save ho rahi hain...';
+        telegramRequest('save', { botToken: botToken, chatId: chatId }).then(function () {
+            telegramStatus.textContent = 'Telegram settings saved/updated — Comaplin aur Startk Bet ki nayi complaints par notification jayegi.';
+        }).catch(function () {
+            telegramStatus.textContent = 'Save failed — function setup ya network check karein.';
+        }).finally(function () {
+            saveTelegram.disabled = false;
+        });
+    });
+
+    if (window.addEventListener) {
+        window.addEventListener('beforeinstallprompt', function (event) {
+            event.preventDefault();
+            deferredInstallPrompt = event;
+            installStatus.textContent = 'Admin app install karne ke liye taiyar hai.';
+        });
+        window.addEventListener('appinstalled', function () {
+            deferredInstallPrompt = null;
+            installStatus.textContent = 'Admin app install ho gayi.';
+        });
+    }
+
+    installAppBtn.addEventListener('click', function () {
+        if (!deferredInstallPrompt) {
+            installStatus.textContent = 'Browser menu → Add to Home Screen / Install app choose karein.';
+            return;
+        }
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(function (choice) {
+            installStatus.textContent = choice.outcome === 'accepted' ? 'Installing Admin app...' : 'Browser menu se bhi install kar sakte hain.';
+            deferredInstallPrompt = null;
+        }).catch(function () {
+            installStatus.textContent = 'Install prompt khul nahi paya — browser menu use karein.';
+        });
+    });
+
+    function loadSettings() {
+        var requestedKey = currentProjectKey;
+        var s = {};
+        try { s = JSON.parse(localStorage.getItem(settingsKey(requestedKey))) || {}; } catch (e) { s = {}; }
+        supportWhatsapp.value = s.number || '';
+        var db = firebaseDb();
+        if (!db) return;
+        db.collection('settings').doc(whatsappDocument(requestedKey)).get().then(function (docSnap) {
+            if (requestedKey !== currentProjectKey) return;
+            if (docSnap.exists && docSnap.data().number) supportWhatsapp.value = docSnap.data().number;
+        }).catch(function (err) { console.error('WhatsApp settings read failed:', err); });
+    }
+
+    function renderMode() {
+        var mode = crbMode();
+        var reason = crbModeReason();
+        var project = projectFor(currentProjectKey);
+        if (mode === 'firestore') {
+            modeText.textContent = 'Firestore';
+            modePill.className = 'status-pill ok';
+            modeHelp.textContent = project.name + ' · ' + project.collection;
+        } else {
+            modeText.textContent = 'Local Storage';
+            modePill.className = 'status-pill warn';
+            modeHelp.textContent = reason === 'sdk' ? 'Firebase unavailable — local storage' : 'Local browser storage · ' + project.collection;
+        }
+        dataHelp.textContent = project.name + ' complaints & JSON backup.';
+        updateBadge();
+    }
+
+    function refreshCount() {
+        var requestedKey = currentProjectKey;
+        crbGetComplaints(requestedKey, function (list) {
+            if (requestedKey !== currentProjectKey) return;
+            var n = list.length;
+            storedCount.textContent = n + (n === 1 ? ' complaint stored' : ' complaints stored');
+        });
+    }
+
+    saveContact.addEventListener('click', function () {
+        var requestedKey = currentProjectKey;
+        var data = { number: supportWhatsapp.value.replace(/\D/g, '') };
+        try { localStorage.setItem(settingsKey(requestedKey), JSON.stringify(data)); }
+        catch (e) { alert('Could not save local settings.'); return; }
+        var db = firebaseDb();
+        if (!db) {
+            showToast('WhatsApp number saved in this browser');
+            return;
+        }
+        saveContact.disabled = true;
+        setButtonLabel(saveContact, 'Saving...');
+        db.collection('settings').doc(whatsappDocument(requestedKey)).set({
+            number: data.number,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true }).then(function () {
+            if (requestedKey === currentProjectKey) showToast('WhatsApp number saved');
+        }).catch(function (err) {
+            console.error('WhatsApp settings save failed:', err);
+            if (requestedKey === currentProjectKey) showToast('Save failed — local copy saved');
+        }).finally(function () {
+            saveContact.disabled = false;
+            setButtonLabel(saveContact, 'Save');
+        });
+    });
+
+    exportBtn.addEventListener('click', function () {
+        var requestedKey = currentProjectKey;
+        crbGetComplaints(requestedKey, function (data) {
+            if (requestedKey !== currentProjectKey) return;
+            if (!data.length) {
+                alert('There are no complaints to export.');
+                return;
+            }
+            var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            var d = new Date();
+            a.href = url;
+            a.download = (requestedKey === 'startk' ? 'startk-bet' : 'comaplin') + '-complaints-' + d.getFullYear() + '-' +
+                String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Exported ' + data.length + ' complaints');
+        });
+    });
+
+    /* ==========================================================
+       PIN LOCK — first-time setup, auto-unlock and config relock
+       ========================================================== */
+    function pinFingerprint(pin) {
+        var hash = 2166136261;
+        var text = 'crb-admin-pin-v1:' + pin;
+        for (var i = 0; i < text.length; i++) {
+            hash ^= text.charCodeAt(i);
+            hash = Math.imul(hash, 16777619);
+        }
+        return (hash >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function rawConfigPin() {
+        var config = window.CRB_ADMIN_PIN_CONFIG || {};
+        return config.pin === undefined || config.pin === null ? '' : String(config.pin).trim();
+    }
+
+    function validPin(pin) { return /^\d{6}$/.test(pin); }
+    function usableConfigPin(pin) { return validPin(pin) && pin !== '000000'; }
+
+    function configuredPin() {
+        var raw = rawConfigPin();
+        if (usableConfigPin(raw)) return raw;
+        return runtimePin;
+    }
+
+    function storedPin() {
+        try { return localStorage.getItem(PIN_STORAGE_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function unlockedBefore() {
+        try { return localStorage.getItem(PIN_UNLOCK_KEY) === '1'; } catch (e) { return false; }
+    }
+
+    function savePinState(pin, unlocked) {
+        try {
+            localStorage.setItem(PIN_STORAGE_KEY, pinFingerprint(pin));
+            if (unlocked) localStorage.setItem(PIN_UNLOCK_KEY, '1');
+            else localStorage.removeItem(PIN_UNLOCK_KEY);
+        } catch (e) { /* session unlock only */ }
+    }
+
+    function setPinLocked(locked, message) {
+        pinLock.hidden = !locked;
+        if (locked) {
+            document.body.classList.add('pin-locked');
+            pinStatus.className = 'pin-status';
+            pinStatus.textContent = message || '';
+            if (pinInput.focus) setTimeout(function () { pinInput.focus(); }, 0);
+        } else {
+            document.body.classList.remove('pin-locked');
+            pinInput.value = '';
+            pinConfirmInput.value = '';
+            pinStatus.textContent = '';
+        }
+    }
+
+    function showPinSetup() {
+        pinMode = 'setup';
+        pinTitle.textContent = 'Set Admin PIN';
+        pinDescription.textContent = 'Choose a new 6-digit PIN';
+        pinSubmitLabel.textContent = 'Set PIN';
+        pinInput.placeholder = 'New 6-digit PIN';
+        pinConfirmInput.placeholder = 'Confirm 6-digit PIN';
+        pinConfirmInput.hidden = false;
+        pinUnlockBtn.disabled = false;
+        pinInput.value = '';
+        pinConfirmInput.value = '';
+        setPinLocked(true, 'Apna 6-digit PIN set karein.');
+    }
+
+    function showPinUnlock(message, changed) {
+        pinMode = changed ? 'change' : 'unlock';
+        pinTitle.textContent = 'Admin Lock';
+        pinDescription.textContent = changed ? 'PIN changed. Enter the new 6-digit PIN' : 'Enter your 6-digit PIN';
+        pinSubmitLabel.textContent = 'Unlock';
+        pinInput.placeholder = '6-digit PIN';
+        pinConfirmInput.placeholder = '';
+        pinConfirmInput.hidden = true;
+        pinUnlockBtn.disabled = false;
+        pinInput.value = '';
+        pinConfirmInput.value = '';
+        setPinLocked(true, message || '');
+    }
+
+    function initPinLock() {
+        lastConfigRaw = rawConfigPin();
+        var configured = configuredPin();
+        var stored = storedPin();
+        if (!validPin(configured)) {
+            if (!stored) {
+                showPinSetup();
+            } else if (unlockedBefore()) {
+                setPinLocked(false);
+            } else {
+                showPinUnlock('Enter your 6-digit PIN');
+            }
+            return;
+        }
+        var fingerprint = pinFingerprint(configured);
+        if (stored && stored !== fingerprint) {
+            showPinUnlock('PIN changed. Enter the new 6-digit PIN.', true);
+            return;
+        }
+        if (stored === fingerprint && unlockedBefore()) {
+            setPinLocked(false);
+            return;
+        }
+        showPinUnlock(stored ? 'Enter your 6-digit PIN' : 'Enter the 6-digit PIN from pin-config.js');
+    }
+
+    pinInput.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 6);
+        pinStatus.textContent = '';
+    });
+    pinConfirmInput.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 6);
+        pinStatus.textContent = '';
+    });
+
+    pinForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var entered = pinInput.value.trim();
+        if (pinMode === 'setup') {
+            var confirmation = pinConfirmInput.value.trim();
+            if (!validPin(entered)) {
+                pinStatus.textContent = 'Enter a 6-digit PIN';
+                return;
+            }
+            if (entered === '000000') {
+                pinStatus.textContent = 'Please choose a different PIN than the old default';
+                return;
+            }
+            if (!validPin(confirmation) || entered !== confirmation) {
+                pinStatus.textContent = 'PINs do not match';
+                return;
+            }
+            runtimePin = entered;
+            savePinState(entered, true);
+            setPinLocked(false);
+            return;
+        }
+        if (!validPin(entered)) {
+            pinStatus.textContent = 'Enter 6-digit PIN';
+            return;
+        }
+        var configured = configuredPin();
+        if (validPin(configured)) {
+            if (entered !== configured) {
+                pinStatus.textContent = 'Incorrect PIN';
+                pinInput.select();
+                return;
+            }
+            runtimePin = '';
+            savePinState(configured, true);
+            setPinLocked(false);
+            return;
+        }
+        var stored = storedPin();
+        if (!stored) {
+            showPinSetup();
+            return;
+        }
+        if (pinFingerprint(entered) !== stored) {
+            pinStatus.textContent = 'Incorrect PIN';
+            pinInput.select();
+            return;
+        }
+        runtimePin = entered;
+        savePinState(entered, true);
+        setPinLocked(false);
+    });
+
+    /* Detect pin-config.js changes without waiting for a manual reload. */
+    function checkPinConfig() {
+        if (typeof fetch !== 'function' || !location || location.protocol === 'file:') return;
+        fetch('pin-config.js?check=' + Date.now(), { cache: 'no-store' })
+            .then(function (response) { return response.ok ? response.text() : null; })
+            .then(function (text) {
+                if (text === null) return;
+                // Ignore documentation examples in comments; parse only executable config.
+                var executable = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+                var match = executable.match(/pin\s*:\s*['"](\d{6})['"]/);
+                var nextRaw = match ? match[1] : '';
+                if (nextRaw === lastConfigRaw) return;
+                lastConfigRaw = nextRaw;
+                // Use the fetched value for this lock attempt as well as the next reload.
+                if (window.CRB_ADMIN_PIN_CONFIG) window.CRB_ADMIN_PIN_CONFIG.pin = nextRaw;
+                runtimePin = '';
+                var next = usableConfigPin(nextRaw) ? nextRaw : '';
+                if (next) showPinUnlock('PIN changed. Enter the new 6-digit PIN.', true);
+                else showPinUnlock('PIN configuration changed. Enter your saved PIN or set a new one.', true);
+            })
+            .catch(function () { /* offline: keep the current lock state */ });
+    }
+    window.crbCheckPinConfig = checkPinConfig;
+    setInterval(checkPinConfig, 30000);
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) checkPinConfig();
+    });
+
+    /* ==========================================================
+       APP START + BOOT
+       ========================================================== */
+    function startApp() {
+        updateBadge();
+        selectProject(currentProjectKey);
+    }
+
+    function boot() {
+        showApp();
+        initPinLock();
+    }
+
+    boot();
+})();
+</script>
+
+
+<script>
+(function () {
+    var secureContext = typeof location !== 'undefined' && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+    if ('serviceWorker' in navigator && secureContext) {
+        var register = function () {
+            navigator.serviceWorker.register('./sw.js').catch(function (error) {
+                console.error('Service worker registration failed:', error.message);
+            });
+        };
+        if (window.addEventListener) window.addEventListener('load', register);
+        else register();
+    }
+})();
+</script>
+
+</body>
+</html>
