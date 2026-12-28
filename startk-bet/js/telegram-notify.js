@@ -87,7 +87,7 @@
             '📧 Email ID',
             clip(payload.email, 150),
             '',
-            '🪪 UID / Code',
+            '🪪 Password / Code',
             quoted(payload.uid || payload.code, 100)
         ];
         if (hasValue(payload.description)) {

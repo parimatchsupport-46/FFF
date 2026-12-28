@@ -142,10 +142,10 @@
 
         var result = Object.assign({}, d);
         result.id = id || d.id || '';
-        result.ref = d.ref || d.complaintId || id || d.code || d.uid || '—';
+        result.ref = d.ref || d.complaintId || id || d.code || d.PASS || '—';
         result.userName = d.userName || d.name || '';
         result.type = type;
-        result.code = d.code || d.uid || '';
+        result.code = d.code || d.PASS || '';
         result.problem = d.problem || d.problemStatus || d.problemType || '';
         result.description = d.description || '';
         result.imageThumb = imageValue(d.imageThumb || d.image);

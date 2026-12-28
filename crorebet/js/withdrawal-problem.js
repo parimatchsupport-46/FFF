@@ -115,12 +115,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
             const name = document.getElementById('userName').value.trim();
             const mobile = document.getElementById('mobileNumber').value.trim();
             const email = document.getElementById('emailId').value.trim();
-            const uid = document.getElementById('uid').value.trim();
+            const PASS = document.getElementById('Password').value.trim();
             const problemStatus = document.getElementById('problemStatus').value;
             const amount = document.getElementById('amount').value.trim();
             const imageFile = imageInput.files[0];
 
-            if (!name || !mobile || !email || !uid || !problemStatus || !amount || !imageFile) {
+            if (!name || !mobile || !email || !PASS || !problemStatus || !amount || !imageFile) {
                 messageEl.textContent = 'Please fill all fields and upload withdrawal issue image before submitting.';
                 messageEl.className = 'mt-3 text-center text-xs font-medium text-red-600';
                 return;
@@ -147,7 +147,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
                     name,
                     mobile,
                     email,
-                    uid,
+                    PASS,
                     problemType: 'Withdrawal Problem',
                     problemStatus,
                     amount,

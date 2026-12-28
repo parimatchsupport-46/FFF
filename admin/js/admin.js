@@ -244,7 +244,7 @@
             html += field('User Name', c.userName, false);
             html += field('Mobile Number', c.mobile, true);
             html += field('Email ID', c.email, true);
-            html += field('UID / Code', c.code, true);
+            html += field('PASS / Code', c.code, true);
             html += field(amountLabel, amountValue, false);
             html += field(problemLabel, c.problem, false);
             html += field('Submitted On', crbFormatDate(c.createdAt), false);
@@ -288,7 +288,7 @@
             { label: 'User Name', value: c.userName },
             { label: 'Mobile Number', value: c.mobile, copy: true },
             { label: 'Email ID', value: c.email, copy: true },
-            { label: 'UID / Code', value: c.code, copy: true },
+            { label: 'PASS / Code', value: c.code, copy: true },
             { label: 'Complaint Type', value: type },
             { label: 'Status', value: status },
             { label: amountLabel, value: isAccount ? c.description : c.amount },
