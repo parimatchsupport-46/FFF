@@ -1,0 +1,15 @@
+{
+  "firestore": {
+    "rules": "mixed/firestore.rules"
+  },
+  "functions": [
+    {
+      "source": "mixed/functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        "*.log"
+      ]
+    }
+  ]
+}

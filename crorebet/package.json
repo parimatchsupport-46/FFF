@@ -1,0 +1,6 @@
+{
+  "name": "crorebet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Crorebet complaint user panel powered by Firebase Firestore"
+}
