@@ -656,7 +656,7 @@ button{font-family:inherit}
 }
 .setup-steps li strong{color:var(--txt)}
 
-code{
+password{
     background:rgba(37,99,235,.08);
     border:1px solid rgba(37,99,235,.25);
     color:var(--blue-deep);

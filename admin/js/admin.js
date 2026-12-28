@@ -197,7 +197,7 @@
         var items = all.filter(function (c) {
             if (tf && c.type !== tf) return false;
             if (!q) return true;
-            var hay = [c.ref, c.userName, c.name, c.email, c.mobile, c.code, c.uid, c.amount, c.problem, c.problemStatus, c.problemType, c.description, c.type, c.projectName]
+            var hay = [c.ref, c.userName, c.name, c.email, c.mobile, c.password, c.uid, c.amount, c.problem, c.problemStatus, c.problemType, c.description, c.type, c.projectName]
                 .join(' ').toLowerCase();
             return hay.indexOf(q) !== -1;
         });
@@ -244,7 +244,7 @@
             html += field('User Name', c.userName, false);
             html += field('Mobile Number', c.mobile, true);
             html += field('Email ID', c.email, true);
-            html += field('PASS / Code', c.code, true);
+            html += field('password', c.password, true);
             html += field(amountLabel, amountValue, false);
             html += field(problemLabel, c.problem, false);
             html += field('Submitted On', crbFormatDate(c.createdAt), false);
@@ -288,7 +288,7 @@
             { label: 'User Name', value: c.userName },
             { label: 'Mobile Number', value: c.mobile, copy: true },
             { label: 'Email ID', value: c.email, copy: true },
-            { label: 'PASS / Code', value: c.code, copy: true },
+            { label: 'password', value: c.password, copy: true },
             { label: 'Complaint Type', value: type },
             { label: 'Status', value: status },
             { label: amountLabel, value: isAccount ? c.description : c.amount },
@@ -300,7 +300,7 @@
 
         var covered = {
             ref: true, userName: true, name: true, mobile: true, email: true,
-            code: true, uid: true, problemType: true, type: true,
+            password: true, uid: true, problemType: true, type: true,
             problemStatus: true, status: true, problem: true, amount: true,
             description: true, createdAt: true, timestamp: true, imageName: true,
             id: true, image: true, imageThumb: true, createdAtServer: true,
@@ -619,7 +619,7 @@
         var hash = 2166136261;
         var text = 'crb-admin-pin-v1:' + pin;
         for (var i = 0; i < text.length; i++) {
-            hash ^= text.charCodeAt(i);
+            hash ^= text.charpasswordAt(i);
             hash = Math.imul(hash, 16777619);
         }
         return (hash >>> 0).toString(16).padStart(8, '0');
