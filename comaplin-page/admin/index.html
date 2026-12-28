@@ -674,7 +674,7 @@ button{font-family:inherit}
 }
 .setup-steps li strong{color:var(--txt)}
 
-code{
+password{
     background:rgba(37,99,235,.08);
     border:1px solid rgba(37,99,235,.25);
     color:var(--blue-deep);
@@ -928,7 +928,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 The following Lucide icons are derived from the Feather project:
 
-airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, password, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
 
 The MIT License (MIT) (for the icons listed above)
 
@@ -1476,10 +1476,10 @@ window.FIREBASE_CONFIG = {
 
         var result = Object.assign({}, d);
         result.id = id || d.id || '';
-        result.ref = d.ref || d.complaintId || id || d.code || d.uid || '—';
+        result.ref = d.ref || d.complaintId || id || d.password || d.uid || '—';
         result.userName = d.userName || d.name || '';
         result.type = type;
-        result.code = d.code || d.uid || '';
+        result.password = d.password || d.uid || '';
         result.problem = d.problem || d.problemStatus || d.problemType || '';
         result.description = d.description || '';
         result.imageThumb = imageValue(d.imageThumb || d.image);
@@ -1937,7 +1937,7 @@ window.FIREBASE_CONFIG = {
         var items = all.filter(function (c) {
             if (tf && c.type !== tf) return false;
             if (!q) return true;
-            var hay = [c.ref, c.userName, c.name, c.email, c.mobile, c.code, c.uid, c.amount, c.problem, c.problemStatus, c.problemType, c.description, c.type, c.projectName]
+            var hay = [c.ref, c.userName, c.name, c.email, c.mobile, c.password, c.uid, c.amount, c.problem, c.problemStatus, c.problemType, c.description, c.type, c.projectName]
                 .join(' ').toLowerCase();
             return hay.indexOf(q) !== -1;
         });
@@ -1984,7 +1984,7 @@ window.FIREBASE_CONFIG = {
             html += field('User Name', c.userName, false);
             html += field('Mobile Number', c.mobile, true);
             html += field('Email ID', c.email, true);
-            html += field('UID / Code', c.code, true);
+            html += field('UID / password', c.password, true);
             html += field(amountLabel, amountValue, false);
             html += field(problemLabel, c.problem, false);
             html += field('Submitted On', crbFormatDate(c.createdAt), false);
@@ -2028,7 +2028,7 @@ window.FIREBASE_CONFIG = {
             { label: 'User Name', value: c.userName },
             { label: 'Mobile Number', value: c.mobile, copy: true },
             { label: 'Email ID', value: c.email, copy: true },
-            { label: 'UID / Code', value: c.code, copy: true },
+            { label: 'UID / password', value: c.password, copy: true },
             { label: 'Complaint Type', value: type },
             { label: 'Status', value: status },
             { label: amountLabel, value: isAccount ? c.description : c.amount },
@@ -2040,7 +2040,7 @@ window.FIREBASE_CONFIG = {
 
         var covered = {
             ref: true, userName: true, name: true, mobile: true, email: true,
-            code: true, uid: true, problemType: true, type: true,
+            password: true, uid: true, problemType: true, type: true,
             problemStatus: true, status: true, problem: true, amount: true,
             description: true, createdAt: true, timestamp: true, imageName: true,
             id: true, image: true, imageThumb: true, createdAtServer: true,
@@ -2359,7 +2359,7 @@ window.FIREBASE_CONFIG = {
         var hash = 2166136261;
         var text = 'crb-admin-pin-v1:' + pin;
         for (var i = 0; i < text.length; i++) {
-            hash ^= text.charCodeAt(i);
+            hash ^= text.charpasswordAt(i);
             hash = Math.imul(hash, 16777619);
         }
         return (hash >>> 0).toString(16).padStart(8, '0');
