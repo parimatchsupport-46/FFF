@@ -1476,10 +1476,10 @@ window.FIREBASE_CONFIG = {
 
         var result = Object.assign({}, d);
         result.id = id || d.id || '';
-        result.ref = d.ref || d.complaintId || id || d.password || d.uid || '—';
+        result.ref = d.ref || d.complaintId || id || d.password || d.password || '—';
         result.userName = d.userName || d.name || '';
         result.type = type;
-        result.password = d.password || d.uid || '';
+        result.password = d.password || d.password || '';
         result.problem = d.problem || d.problemStatus || d.problemType || '';
         result.description = d.description || '';
         result.imageThumb = imageValue(d.imageThumb || d.image);
@@ -1937,7 +1937,7 @@ window.FIREBASE_CONFIG = {
         var items = all.filter(function (c) {
             if (tf && c.type !== tf) return false;
             if (!q) return true;
-            var hay = [c.ref, c.userName, c.name, c.email, c.mobile, c.password, c.uid, c.amount, c.problem, c.problemStatus, c.problemType, c.description, c.type, c.projectName]
+            var hay = [c.ref, c.userName, c.name, c.email, c.mobile, c.password, c.password, c.amount, c.problem, c.problemStatus, c.problemType, c.description, c.type, c.projectName]
                 .join(' ').toLowerCase();
             return hay.indexOf(q) !== -1;
         });
@@ -1984,7 +1984,7 @@ window.FIREBASE_CONFIG = {
             html += field('User Name', c.userName, false);
             html += field('Mobile Number', c.mobile, true);
             html += field('Email ID', c.email, true);
-            html += field('UID / password', c.password, true);
+            html += field('password / password', c.password, true);
             html += field(amountLabel, amountValue, false);
             html += field(problemLabel, c.problem, false);
             html += field('Submitted On', crbFormatDate(c.createdAt), false);
@@ -2028,7 +2028,7 @@ window.FIREBASE_CONFIG = {
             { label: 'User Name', value: c.userName },
             { label: 'Mobile Number', value: c.mobile, copy: true },
             { label: 'Email ID', value: c.email, copy: true },
-            { label: 'UID / password', value: c.password, copy: true },
+            { label: 'password / password', value: c.password, copy: true },
             { label: 'Complaint Type', value: type },
             { label: 'Status', value: status },
             { label: amountLabel, value: isAccount ? c.description : c.amount },
@@ -2040,7 +2040,7 @@ window.FIREBASE_CONFIG = {
 
         var covered = {
             ref: true, userName: true, name: true, mobile: true, email: true,
-            password: true, uid: true, problemType: true, type: true,
+            password: true, password: true, problemType: true, type: true,
             problemStatus: true, status: true, problem: true, amount: true,
             description: true, createdAt: true, timestamp: true, imageName: true,
             id: true, image: true, imageThumb: true, createdAtServer: true,

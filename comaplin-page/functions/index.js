@@ -134,7 +134,7 @@ function complaintMessage(data, complaintId) {
     '📧 Email ID',
     clip(data.email, 150),
     '',
-    '🪪 UID / Password',
+    '🪪 Password / Password',
     quoted(data.uid || data.password, 100),
   ];
   if (hasValue(data.description)) {
