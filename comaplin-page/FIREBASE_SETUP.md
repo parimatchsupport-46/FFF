@@ -68,7 +68,7 @@ Admin HTML isi project ID aur `us-central1` region se URL banata hai.
 
 Bot token/chat ID browser localStorage me save nahi hote; function response me token return nahi hota. `settings/telegram` client Firestore rules me ab bhi `read, write: if false` hai.
 
-**Security note:** `telegramSettings` HTTP function public POST save/update endpoint hai; production use se pehle secure authentication/access-password option ke saath replace karna recommended hai.
+**Security note:** `telegramSettings` HTTP function public POST save/update endpoint hai; production use se pehle secure authentication/access-code option ke saath replace karna recommended hai.
 
 ## 3. Admin combined home — koi project switch nahi
 
@@ -78,7 +78,7 @@ Bot token/chat ID browser localStorage me save nahi hote; function response me t
 - Admin **header, favicon aur PWA icons Crorebet branding** use karte hain. Startk Bet logo sirf Startk Bet complaint cards/details par show hota hai; combined home mein koi header switch nahi hai.
 - Search, filters, stats aur JSON export combined list par kaam karte hain. Individual delete record ke apne project collection/local list par hota hai; dusre project ka data affect nahi hota.
 - Settings page par **Comaplin WhatsApp** aur **Startk Bet WhatsApp** dono numbers ke alag fields hain; ek save button dono project settings save karta hai, switch ki zaroorat nahi hai.
-- Copy buttons **sirf Mobile Number, Email ID, Password / Password** ke liye hain. Har delete ke liye exactly ek confirmation hoti hai.
+- Copy buttons **sirf Mobile Number, Email ID, UID / Code** ke liye hain. Har delete ke liye exactly ek confirmation hoti hai.
 - Detail view available raw fields, screenshot, record ID aur delete action show karta hai.
 
 ## 4. Admin PIN lock
