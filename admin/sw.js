@@ -1,6 +1,6 @@
-const CACHE_NAME = 'shared-complaint-admin-v5';
+const CACHE_NAME = 'shared-complaint-admin-v6';
 const APP_SHELL = [
-  './html/index.html',
+  './index.html',
   './css/style.css',
   './js/firebase-config.js',
   './js/firebase-init.js',
@@ -8,14 +8,14 @@ const APP_SHELL = [
   './js/admin.js',
   './js/pwa.js',
   './js/pin-config.js',
-  './mixed/manifest.webmanifest',
-  './mixed/icons/icon-192.png',
-  './mixed/icons/icon-512.png',
-  './mixed/icons/icon-maskable-512.png',
-  './mixed/icons/apple-touch-icon.png',
-  './mixed/assets/crorebet-logo.png',
-  './mixed/assets/startk-bet-logo.png',
-  './mixed/assets/favicon.png'
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png',
+  './crorebet-logo.png',
+  './startk-bet-logo.png',
+  './favicon.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -43,7 +43,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin || url.pathname.endsWith('/sw.js')) return;
 
   // PIN changes must reach installed apps; never serve a stale PIN config.
-  if (url.pathname.endsWith('/pin-config.js') || url.pathname.indexOf('/mixed/assets/') !== -1) {
+  if (url.pathname.endsWith('/pin-config.js') || url.pathname.endsWith('/crorebet-logo.png') || url.pathname.endsWith('/startk-bet-logo.png') || url.pathname.endsWith('/favicon.png')) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
@@ -65,11 +65,11 @@ self.addEventListener('fetch', (event) => {
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./html/index.html', copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
           }
           return response;
         })
-        .catch(() => caches.match('./html/index.html'))
+        .catch(() => caches.match('./index.html'))
     );
     return;
   }

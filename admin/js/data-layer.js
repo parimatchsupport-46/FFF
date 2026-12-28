@@ -9,14 +9,14 @@
             name: 'Comaplin',
             collection: 'complaints',
             localKey: 'crorebet_complaints_v1',
-            logo: '../mixed/assets/crorebet-logo.png'
+            logo: 'crorebet-logo.png'
         },
         startk: {
             key: 'startk',
             name: 'Startk Bet',
             collection: 'startk_complaints',
             localKey: 'startk_bet_complaints_v1',
-            logo: '../mixed/assets/startk-bet-logo.png'
+            logo: 'startk-bet-logo.png'
         }
     };
     var PROJECT_KEY_STORAGE = 'crb_admin_project_v1';

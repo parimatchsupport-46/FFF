@@ -1,10 +1,10 @@
 {
   "firestore": {
-    "rules": "mixed/firestore.rules"
+    "rules": "firestore.rules"
   },
   "functions": [
     {
-      "source": "mixed/functions",
+      "source": "js/functions",
       "codebase": "default",
       "ignore": [
         "node_modules",

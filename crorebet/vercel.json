@@ -3,36 +3,28 @@
   "outputDirectory": ".",
   "rewrites": [
     {
-      "source": "/",
-      "destination": "/html/index.html"
-    },
-    {
-      "source": "/index.html",
-      "destination": "/html/index.html"
-    },
-    {
       "source": "/deposit-problem",
-      "destination": "/html/deposit-problem.html"
+      "destination": "/deposit-problem.html"
     },
     {
       "source": "/withdrawal-problem",
-      "destination": "/html/withdrawal-problem.html"
+      "destination": "/withdrawal-problem.html"
     },
     {
       "source": "/account-problem",
-      "destination": "/html/account-problem.html"
+      "destination": "/account-problem.html"
     },
     {
       "source": "/deposit-problem/index.html",
-      "destination": "/html/deposit-problem.html"
+      "destination": "/deposit-problem.html"
     },
     {
       "source": "/withdrawal-problem/index.html",
-      "destination": "/html/withdrawal-problem.html"
+      "destination": "/withdrawal-problem.html"
     },
     {
       "source": "/account-problem/index.html",
-      "destination": "/html/account-problem.html"
+      "destination": "/account-problem.html"
     }
   ]
 }

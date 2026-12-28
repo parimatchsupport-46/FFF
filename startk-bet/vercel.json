@@ -1,4 +1,30 @@
 {
   "buildCommand": "",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/deposit-problem",
+      "destination": "/deposit-problem.html"
+    },
+    {
+      "source": "/withdrawal-problem",
+      "destination": "/withdrawal-problem.html"
+    },
+    {
+      "source": "/account-problem",
+      "destination": "/account-problem.html"
+    },
+    {
+      "source": "/deposit-problem/index.html",
+      "destination": "/deposit-problem.html"
+    },
+    {
+      "source": "/withdrawal-problem/index.html",
+      "destination": "/withdrawal-problem.html"
+    },
+    {
+      "source": "/account-problem/index.html",
+      "destination": "/account-problem.html"
+    }
+  ]
 }

@@ -54,7 +54,7 @@
        PROJECT + VIEW HELPERS
        ========================================================== */
     function projectFor(key) {
-        return window.crbProjectFor ? crbProjectFor(key || 'comaplin') : { key: 'comaplin', name: 'Comaplin', collection: 'complaints', logo: '../mixed/assets/crorebet-logo.png' };
+        return window.crbProjectFor ? crbProjectFor(key || 'comaplin') : { key: 'comaplin', name: 'Comaplin', collection: 'complaints', logo: 'crorebet-logo.png' };
     }
 
     function settingsKey(key) {
@@ -789,7 +789,7 @@
     /* Detect pin-config.js changes without waiting for a manual reload. */
     function checkPinConfig() {
         if (typeof fetch !== 'function' || !location || location.protocol === 'file:') return;
-        fetch('../js/pin-config.js?check=' + Date.now(), { cache: 'no-store' })
+        fetch('js/pin-config.js?check=' + Date.now(), { cache: 'no-store' })
             .then(function (response) { return response.ok ? response.text() : null; })
             .then(function (text) {
                 if (text === null) return;
